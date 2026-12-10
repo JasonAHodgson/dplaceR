@@ -412,3 +412,30 @@
   the missing-data sentinel, ordering an `"Ordinal"` variable's colour
   scale by rank rather than alphabetically). Both return a `ggplot`
   object, exactly like `dp_map_societies()`/`plot_variable_map()`.
+* Breaking change: dplaceR no longer defines its own `contains()`. It
+  shared a name with the tidyselect helper that dplyr and tidyr re-export,
+  so whichever package was attached last won: with dplyr attached after
+  dplaceR, `dp_societies(region = contains("Africa"))` failed with a
+  tidyselect error that never mentioned dplaceR, and with dplaceR attached
+  last, `dplyr::select(df, contains("x"))` broke instead. dplaceR now uses
+  tidyselect's own selection helpers, and re-exports `contains()`,
+  `starts_with()`, `ends_with()`, and `matches()` so they work with only
+  dplaceR attached. Because these are the very same objects dplyr and tidyr
+  export, attaching those packages in any order now causes no masking and
+  no conflict. See the new `?partial_matching` help page. What changes for
+  existing code:
+  * `contains()` now matches literal text, not a regular expression, and
+    has no `fixed` argument. Use `matches()` for a regular expression --
+    e.g. `contains("^CARNEIRO")` becomes `starts_with("CARNEIRO")` or
+    `matches("^CARNEIRO")`. `ignore.case = TRUE` remains the default.
+  * `starts_with()` and `ends_with()` are newly available, and several
+    helpers can be combined with `c()` (matched as OR).
+  * A helper must be written directly in the call (or passed straight
+    through a wrapper function's argument); `x <- contains("Africa")` on
+    its own is an error, as it is for `dplyr::select()`. Only the helper
+    functions are supported, not the rest of tidyselect's selection syntax
+    (`!`, `&`, `where()`, `all_of()`).
+  * An integer vector passed by mistake to a text filter (e.g.
+    `soc_id = 1:3`) is now an error, as any non-character value is.
+  'tidyselect' is a new (lightweight) dependency; everything it needs was
+  already installed alongside 'tibble'.

@@ -10,7 +10,8 @@ reference:
   contents:
   - dp_societies
   - get_society
-  - matches("^contains$") # `contains()` itself collides with pkgdown's own selector helper of the same name -- this works around it
+  - partial_matching
+  - reexports
   - get_related_societies
   - get_society_country
   - get_society_meta

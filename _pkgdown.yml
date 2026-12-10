@@ -41,6 +41,7 @@ reference:
     Retrieve the coded values linking societies to variables, and assemble
     them into long- or wide-format tables ready for analysis.
   contents:
+  - missing_data
   - dp_values
   - dp_variable_data
   - get_society_data

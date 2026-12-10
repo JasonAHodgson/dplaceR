@@ -6,7 +6,7 @@
 #'   the column is used automatically.
 #' @param category Optional character vector of categories to filter to
 #'   (matched exactly; see `unique(dplace_variables$category)` for valid
-#'   values), or [contains()] for a partial/regex match. Many `category`
+#'   values), or [`contains()`][partial_matching] for a partial match. Many `category`
 #'   values are several topics joined with `", "` (e.g.
 #'   `"Economy, Property, Subsistence"`), so an exact match like
 #'   `category = "Subsistence"` misses those -- use
@@ -14,7 +14,7 @@
 #'   string that mentions the term.
 #' @param type Optional character vector restricting to variable type(s):
 #'   `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
-#'   [contains()].
+#'   [`contains()`][partial_matching].
 #' @param search Optional keyword. If given, only variables whose `name` or
 #'   `description` contains this string (case-insensitive) are returned.
 #'
@@ -29,7 +29,8 @@
 #' @export
 dp_variables <- function(var_id = NULL, category = NULL, type = NULL,
                           search = NULL) {
-  .gs_reject_contains(type, "type", "it only accepts a fixed vocabulary of variable types")
+  .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
+  category <- .gs_resolve(category, dplace_variables$category, "category")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
   if (!is.null(var_id) && !is.character(var_id)) {
     stop(

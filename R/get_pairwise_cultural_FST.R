@@ -32,6 +32,10 @@
 #' @export
 get_pairwise_cultural_FST <- function(soc_id, group, var_id = NULL, category = NULL,
                                        type = NULL, search = NULL, type_aware = FALSE) {
+  # Must come first: resolves a selection helper (e.g. contains()) before
+  # anything else touches `category` -- see .gs_resolve().
+  category <- .gs_resolve(category, dplace_variables$category, "category")
+  .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
 

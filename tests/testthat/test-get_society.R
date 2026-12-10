@@ -29,7 +29,7 @@ test_that("xd_id filters by cross-dataset ID (with contains() support)", {
   out <- get_society(xd_id = "xd1")
   expect_setequal(out$soc_id, c("B72", "Aa1", "SCCS2"))
 
-  out2 <- get_society(xd_id = contains("^xd1$"))
+  out2 <- get_society(xd_id = matches("^xd1$"))
   expect_setequal(out2$soc_id, c("B72", "Aa1", "SCCS2"))
 
   expect_equal(nrow(get_society(xd_id = "not-a-real-xd-id")), 0)
@@ -136,8 +136,8 @@ test_that("contains() matches against ANY of several patterns (OR)", {
   expect_true(all(grepl("Africa", out$region) | grepl("Asia", out$region, ignore.case = TRUE)))
 })
 
-test_that("contains() supports regex patterns, e.g. on soc_id", {
-  out <- get_society(soc_id = contains("^CARNEIRO4_00"), type = NULL)
+test_that("matches() supports regex patterns, e.g. on soc_id", {
+  out <- get_society(soc_id = matches("^CARNEIRO4_00"), type = NULL)
   expect_true(nrow(out) > 0)
   expect_true(all(grepl("^CARNEIRO4_00", out$soc_id)))
 })

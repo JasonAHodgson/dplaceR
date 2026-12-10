@@ -98,7 +98,7 @@
 #'   frame/tibble with a `var_id` column), while `category`, `type`,
 #'   and `search` select a subset by searching -- all four are passed
 #'   straight to [dp_variables()] and combined with AND, like there
-#'   (including [contains()] support for `category`). At least one must be
+#'   (including [`contains()`][partial_matching] support for `category`). At least one must be
 #'   supplied. `var_id` values not found (or not matched by the other
 #'   criteria) are dropped with a warning.
 #' @param type_aware Logical; if `TRUE`, ordinal variables are scored by Qst
@@ -129,6 +129,10 @@
 #' @export
 get_cultural_FST <- function(soc_id, group, var_id = NULL, category = NULL,
                               type = NULL, search = NULL, type_aware = FALSE) {
+  # Must come first: resolves a selection helper (e.g. contains()) before
+  # anything else touches `category` -- see .gs_resolve().
+  category <- .gs_resolve(category, dplace_variables$category, "category")
+  .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
 

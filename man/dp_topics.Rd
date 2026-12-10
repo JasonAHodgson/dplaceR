@@ -12,12 +12,12 @@ Also accepts a data frame/tibble with a `var_id` column, from which the
 column is used automatically.}
 
 \item{topic}{Optional character vector of one or more topics to filter to
-(exact match against the split, trimmed topic), or [contains()] for a
-partial/regex match -- see Details.}
+(exact match against the split, trimmed topic), or [`contains()`][partial_matching] for a
+partial match -- see Details.}
 
 \item{type}{Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
-[contains()]. Applied before splitting `category` into topics, so it
+[`contains()`][partial_matching]. Applied before splitting `category` into topics, so it
 restricts which *variables* (and hence which variable/topic pairs)
 contribute to the result -- a topic itself has no single type, since
 several variables of different types can share it.}
@@ -31,7 +31,7 @@ A tibble with one row per variable/topic pair: `var_id`,
 A D-PLACE variable's `category` (see [dplace_variables]) is often several
 topics joined together, e.g. `"Economy, Property, Subsistence"` -- which
 is why an exact match like `category = "Subsistence"` in [dp_variables()]
-misses most variables that mention it (see [contains()]). `dp_topics()`
+misses most variables that mention it (see [`contains()`][partial_matching]). `dp_topics()`
 splits every variable's `category` into its individual topics and returns
 one row per variable/topic pair, so you can browse, count, or filter on a
 single clean topic instead of the raw compound string.
@@ -45,7 +45,7 @@ bundled snapshot this includes `"Labor"`/`"Labour"`,
 `"Settlement"`/`"Settlements"`, `"Dwelling"`/`"Dwellings"`,
 `"Wealth Transactions"`/`"Wealth transactions"`, and `"War"`/`"Warfare"`.
 Run `sort(table(dp_topics()$topic), decreasing = TRUE)` to see the full
-list of topics and how many variables carry each. [contains()] is often
+list of topics and how many variables carry each. [`contains()`][partial_matching] is often
 the easiest way to combine near-duplicates yourself, since it's
 case-insensitive by default -- `topic = contains("Wealth")` matches both
 `"Wealth Transactions"` and `"Wealth transactions"` in one call.

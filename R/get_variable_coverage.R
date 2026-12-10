@@ -49,6 +49,10 @@
 #' @export
 get_variable_coverage <- function(soc_id, var_id = NULL, category = NULL,
                                    type = NULL, search = NULL, min_pct = 0) {
+  # Must come first: resolves a selection helper (e.g. contains()) before
+  # anything else touches `category` -- see .gs_resolve().
+  category <- .gs_resolve(category, dplace_variables$category, "category")
+  .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   if (length(soc_id) < 1) {
     stop("`soc_id` must contain at least one society ID.", call. = FALSE)

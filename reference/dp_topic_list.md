@@ -8,7 +8,7 @@ variable/topic table yourself.
 ## Usage
 
 ``` r
-dp_topic_list(type = NULL)
+dp_topic_list(type = NULL, dataset = NULL)
 ```
 
 ## Arguments
@@ -19,6 +19,12 @@ dp_topic_list(type = NULL)
   \`"Categorical"\`, \`"Ordinal"\`, and/or \`"Continuous"\`. Passed
   straight to \[dp_topics()\] – see there for what it means to filter
   topics by type.
+
+- dataset:
+
+  Optional; restrict to variables contributed by these source
+  dataset(s), e.g. \`"ea"\` – passed straight to \[dp_topics()\]; see
+  \[dp_datasets()\] for the datasets available.
 
 ## Value
 

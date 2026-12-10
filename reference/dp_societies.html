@@ -46,7 +46,8 @@
 <span>  xd_id <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang_family <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  lang_family_id <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  type <span class="op">=</span> <span class="st">"society"</span></span>
+<span>  type <span class="op">=</span> <span class="st">"society"</span>,</span>
+<span>  dataset <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -106,6 +107,16 @@ stable than `lang_family` across any future family renaming.</p></dd>
 include `"languoid"` rows (language varieties that appear only in a
 phylogeny, with no coded data of their own). Does not support
 [`contains()`][partial_matching].</p></dd>
+
+
+<dt id="arg-dataset">dataset<a class="anchor" aria-label="anchor" href="#arg-dataset"></a></dt>
+<dd><p>Optional; restrict to societies belonging to these source
+dataset(s) – a short dataset name such as `"ea"` or `"sccs"`
+(case-insensitive), a full contribution ID such as
+`"dplace-dataset-ea"`, or a selection helper such as
+[`contains()`][partial_matching] (matched against the short names).
+See [dp_datasets()] for the datasets available. An unrecognised name
+is an error listing the valid ones.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -186,6 +197,23 @@ phylogeny, with no coded data of their own). Does not support
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> CARNEIRO6_002 Ancient In…    25.6      85.1  clas1258   <span style="color: #BB0000;">NA</span>       India… soci…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> CARNEIRO6_004 Classical …    38        23.7  anci1242   <span style="color: #BB0000;">NA</span>       South… soci…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 157 more rows</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: main_focal_year &lt;int&gt;, language_level_glottocodes &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   contribution_id &lt;chr&gt;, xd_id &lt;chr&gt;, lang_family_id &lt;chr&gt;, lang_family &lt;chr&gt;</span></span>
+<span class="r-in"><span><span class="fu">dp_societies</span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"sccs"</span><span class="op">)</span> <span class="co"># the Standard Cross-Cultural Sample's societies</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 186 × 14</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    soc_id name   latitude longitude glottocode iso_code region             type </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> SCCS2  !Kung    -<span style="color: #BB0000;">19.8</span>       20.6 juho1239   <span style="color: #BB0000;">NA</span>       Southern Africa    soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> SCCS1  Nama     -<span style="color: #BB0000;">27.5</span>       17   nama1265   <span style="color: #BB0000;">NA</span>       Southern Africa    soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> SCCS13 Mbuti      1.5       28.3 bila1255   <span style="color: #BB0000;">NA</span>       West-Central Trop… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> SCCS9  Hadza     -<span style="color: #BB0000;">3.75</span>      35.2 hadz1240   <span style="color: #BB0000;">NA</span>       East Tropical Afr… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> SCCS4  Lozi     -<span style="color: #BB0000;">16</span>         23.5 lozi1239   <span style="color: #BB0000;">NA</span>       South Tropical Af… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> SCCS3  Tsonga   -<span style="color: #BB0000;">25.8</span>       32.3 tson1249   <span style="color: #BB0000;">NA</span>       South Tropical Af… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> SCCS5  Mbundu   -<span style="color: #BB0000;">12.2</span>       16.5 umbu1257   <span style="color: #BB0000;">NA</span>       South Tropical Af… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> SCCS6  Suku      -<span style="color: #BB0000;">6</span>         18   suku1259   <span style="color: #BB0000;">NA</span>       West-Central Trop… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> SCCS7  Bemba    -<span style="color: #BB0000;">10.5</span>       30.5 town1238   <span style="color: #BB0000;">NA</span>       South Tropical Af… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> SCCS10 Luguru    -<span style="color: #BB0000;">6.83</span>      37.7 lugu1238   <span style="color: #BB0000;">NA</span>       East Tropical Afr… soci…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 176 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: main_focal_year &lt;int&gt;, language_level_glottocodes &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   contribution_id &lt;chr&gt;, xd_id &lt;chr&gt;, lang_family_id &lt;chr&gt;, lang_family &lt;chr&gt;</span></span>
 <span class="r-in"><span><span class="fu">dp_societies</span><span class="op">(</span>lang_family <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Austro"</span><span class="op">)</span><span class="op">)</span> <span class="co"># Austronesian AND Austroasiatic</span></span></span>

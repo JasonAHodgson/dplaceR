@@ -39,7 +39,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_search_variables</span><span class="op">(</span><span class="va">keyword</span>, type <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_search_variables</span><span class="op">(</span><span class="va">keyword</span>, type <span class="op">=</span> <span class="cn">NULL</span>, dataset <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -55,6 +55,12 @@ variable names and descriptions.</p></dd>
 <dd><p>Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
 [`contains()`][partial_matching]. Passed straight to [dp_variables()].</p></dd>
+
+
+<dt id="arg-dataset">dataset<a class="anchor" aria-label="anchor" href="#arg-dataset"></a></dt>
+<dd><p>Optional; restrict to variables contributed by these
+source dataset(s), e.g. `"ea"` – passed straight to [dp_variables()];
+see there, and [dp_datasets()] for the datasets available.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -97,6 +103,21 @@ variable names and descriptions.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> WNAI311       Forms of desc… <span style="color: #949494;">"</span>This is a… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> WNAI312       Forms of kins… <span style="color: #949494;">"</span>Kinship u… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> WNAI313       Stipulated de…  <span style="color: #BB0000;">NA</span>         Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-in"><span><span class="fu">dp_search_variables</span><span class="op">(</span><span class="st">"marriage"</span>, dataset <span class="op">=</span> <span class="st">"ea"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 11 × 7</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    var_id name                  description category type  unit  contribution_id</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> EA006  Transactions at marr… <span style="color: #949494;">"</span>Prevailin… Economy… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> EA007  Transactions at marr… <span style="color: #949494;">"</span>Alternati… Economy… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> EA010  Marital residence wi… <span style="color: #949494;">"</span>Pattern o… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> EA201  Marital residence wi… <span style="color: #949494;">"</span>Indicates… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> EA011  Transfer of residenc… <span style="color: #949494;">"</span>The preva… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> EA013  Transfer of residenc… <span style="color: #949494;">"</span>Culturall… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> EA015  Community marriage o… <span style="color: #949494;">"</span>The preva… Communi… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> EA023  Cousin marriages per… <span style="color: #949494;">"</span>The rules… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> EA024  Cousin marriages per… <span style="color: #949494;">"</span>Number of… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> EA025  Cousin marriages pre… <span style="color: #949494;">"</span>Preferred… Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> EA026  Cousin marriages pre… <span style="color: #949494;">"</span>Specific … Kinship… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

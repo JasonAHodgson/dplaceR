@@ -12,7 +12,8 @@ dp_societies(
   xd_id = NULL,
   lang_family = NULL,
   lang_family_id = NULL,
-  type = "society"
+  type = "society",
+  dataset = NULL
 )
 ```
 
@@ -73,6 +74,16 @@ dp_societies(
   \`"languoid"\` rows (language varieties that appear only in a
   phylogeny, with no coded data of their own). Does not support
   \[\`contains()\`\]\[partial_matching\].
+
+- dataset:
+
+  Optional; restrict to societies belonging to these source dataset(s) –
+  a short dataset name such as \`"ea"\` or \`"sccs"\`
+  (case-insensitive), a full contribution ID such as
+  \`"dplace-dataset-ea"\`, or a selection helper such as
+  \[\`contains()\`\]\[partial_matching\] (matched against the short
+  names). See \[dp_datasets()\] for the datasets available. An
+  unrecognised name is an error listing the valid ones.
 
 ## Value
 
@@ -152,6 +163,23 @@ dp_societies(lang_family = "Indo-European")
 #>  9 CARNEIRO6_002 Ancient In…    25.6      85.1  clas1258   NA       India… soci…
 #> 10 CARNEIRO6_004 Classical …    38        23.7  anci1242   NA       South… soci…
 #> # ℹ 157 more rows
+#> # ℹ 6 more variables: main_focal_year <int>, language_level_glottocodes <chr>,
+#> #   contribution_id <chr>, xd_id <chr>, lang_family_id <chr>, lang_family <chr>
+dp_societies(dataset = "sccs") # the Standard Cross-Cultural Sample's societies
+#> # A tibble: 186 × 14
+#>    soc_id name   latitude longitude glottocode iso_code region             type 
+#>    <chr>  <chr>     <dbl>     <dbl> <chr>      <chr>    <chr>              <chr>
+#>  1 SCCS2  !Kung    -19.8       20.6 juho1239   NA       Southern Africa    soci…
+#>  2 SCCS1  Nama     -27.5       17   nama1265   NA       Southern Africa    soci…
+#>  3 SCCS13 Mbuti      1.5       28.3 bila1255   NA       West-Central Trop… soci…
+#>  4 SCCS9  Hadza     -3.75      35.2 hadz1240   NA       East Tropical Afr… soci…
+#>  5 SCCS4  Lozi     -16         23.5 lozi1239   NA       South Tropical Af… soci…
+#>  6 SCCS3  Tsonga   -25.8       32.3 tson1249   NA       South Tropical Af… soci…
+#>  7 SCCS5  Mbundu   -12.2       16.5 umbu1257   NA       South Tropical Af… soci…
+#>  8 SCCS6  Suku      -6         18   suku1259   NA       West-Central Trop… soci…
+#>  9 SCCS7  Bemba    -10.5       30.5 town1238   NA       South Tropical Af… soci…
+#> 10 SCCS10 Luguru    -6.83      37.7 lugu1238   NA       East Tropical Afr… soci…
+#> # ℹ 176 more rows
 #> # ℹ 6 more variables: main_focal_year <int>, language_level_glottocodes <chr>,
 #> #   contribution_id <chr>, xd_id <chr>, lang_family_id <chr>, lang_family <chr>
 dp_societies(lang_family = contains("Austro")) # Austronesian AND Austroasiatic

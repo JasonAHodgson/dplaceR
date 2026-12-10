@@ -15,6 +15,7 @@ get_pairwise_cult_distance(
   category = NULL,
   type = NULL,
   search = NULL,
+  dataset = NULL,
   missing = c("pairwise", "complete", "match"),
   metric = c("proportion", "both", "sum"),
   type_aware = FALSE
@@ -30,15 +31,19 @@ get_pairwise_cult_distance(
   \`soc_id\` column, from which the column is used automatically.
   Unknown IDs are dropped with a warning.
 
-- var_id, category, type, search:
+- var_id, category, type, search, dataset:
 
   Optional variable-selection criteria: \`var_id\` names variable ID(s)
   explicitly (also accepting a data frame/tibble with a \`var_id\`
-  column), while \`category\`, \`type\`, and \`search\` select a subset
-  by searching – all four are passed straight to \[dp_variables()\] and
-  combined with AND, like there (including
+  column), while \`category\`, \`type\`, \`search\`, and \`dataset\`
+  select a subset by searching – all five are passed straight to
+  \[dp_variables()\] and combined with AND, like there (including
   \[\`contains()\`\]\[partial_matching\] support for \`category\`). At
-  least one must be supplied. \`var_id\` values not found (or not
+  least one must be supplied. \`dataset\` restricts to variables from
+  the given source dataset(s), e.g. \`"ea"\` – see \[dp_datasets()\];
+  since a society is only coded for its own dataset's variables,
+  combining it with \`category\` avoids selecting hundreds of variables
+  that are empty for your societies. \`var_id\` values not found (or not
   matched by the other criteria) are dropped with a warning.
 
 - missing:

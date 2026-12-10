@@ -12,7 +12,7 @@ single clean topic instead of the raw compound string.
 ## Usage
 
 ``` r
-dp_topics(var_id = NULL, topic = NULL, type = NULL)
+dp_topics(var_id = NULL, topic = NULL, type = NULL, dataset = NULL)
 ```
 
 ## Arguments
@@ -39,6 +39,13 @@ dp_topics(var_id = NULL, topic = NULL, type = NULL)
   \*variables\* (and hence which variable/topic pairs) contribute to the
   result – a topic itself has no single type, since several variables of
   different types can share it.
+
+- dataset:
+
+  Optional; restrict to variables contributed by these source
+  dataset(s), e.g. \`"ea"\` (see \[dp_variables()\] for the accepted
+  forms, and \[dp_datasets()\] for the datasets available). Like
+  \`type\`, applied before splitting \`category\` into topics.
 
 ## Value
 
@@ -97,6 +104,21 @@ dp_topics(topic = contains("Wealth")) # merges "Wealth Transactions"/"Wealth tra
 #> 11 SCCS279 Inheritance rule for movable property [Note, identical to EA07… Weal…
 #> 12 SCCS280 Inheritance distribution for real property (land) [Note, ident… Weal…
 #> 13 SCCS281 Inheritance distribution for movable property [Note, identical… Weal…
+dp_topics(dataset = "ea") # topics covered by the Ethnographic Atlas
+#> # A tibble: 215 × 3
+#>    var_id var_name                              topic      
+#>    <chr>  <chr>                                 <chr>      
+#>  1 EA001  Subsistence economy: gathering        Economy    
+#>  2 EA001  Subsistence economy: gathering        Subsistence
+#>  3 EA002  Subsistence economy: hunting          Economy    
+#>  4 EA002  Subsistence economy: hunting          Subsistence
+#>  5 EA003  Subsistence economy: fishing          Economy    
+#>  6 EA003  Subsistence economy: fishing          Subsistence
+#>  7 EA004  Subsistence economy: animal husbandry Economy    
+#>  8 EA004  Subsistence economy: animal husbandry Subsistence
+#>  9 EA005  Subsistence economy: agriculture      Economy    
+#> 10 EA005  Subsistence economy: agriculture      Subsistence
+#> # ℹ 205 more rows
 dp_topics(type = "Continuous") # topics carried by continuous variables only
 #> # A tibble: 208 × 3
 #>    var_id var_name                       topic      

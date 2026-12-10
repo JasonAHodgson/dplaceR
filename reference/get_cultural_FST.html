@@ -73,6 +73,7 @@ group is internally uniform and no state/value is shared between groups.</p>
 <span>  category <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  search <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  dataset <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type_aware <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -92,14 +93,18 @@ Unknown IDs are dropped with a warning.</p></dd>
 <dd><p>Assigns each society in `soc_id` to a group – see Details.</p></dd>
 
 
-<dt id="arg-var-id-category-type-search">var_id, category, type, search<a class="anchor" aria-label="anchor" href="#arg-var-id-category-type-search"></a></dt>
+<dt id="arg-var-id-category-type-search-dataset">var_id, category, type, search, dataset<a class="anchor" aria-label="anchor" href="#arg-var-id-category-type-search-dataset"></a></dt>
 <dd><p>Optional variable-selection criteria:
 `var_id` names variable ID(s) explicitly (also accepting a data
 frame/tibble with a `var_id` column), while `category`, `type`,
-and `search` select a subset by searching – all four are passed
+`search`, and `dataset` select a subset by searching – all five are passed
 straight to [dp_variables()] and combined with AND, like there
 (including [`contains()`][partial_matching] support for `category`). At least one must be
-supplied. `var_id` values not found (or not matched by the other
+supplied. `dataset` restricts to
+variables from the given source dataset(s), e.g. `"ea"` – see
+[dp_datasets()]; since a society is only coded for its own dataset's
+variables, combining it with `category` avoids selecting hundreds of
+variables that are empty for your societies. `var_id` values not found (or not matched by the other
 criteria) are dropped with a warning.</p></dd>
 
 

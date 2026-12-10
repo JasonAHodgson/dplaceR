@@ -75,6 +75,7 @@ which are mostly empty – e.g. before choosing which to pass to
 <span>  category <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  search <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  dataset <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  min_pct <span class="op">=</span> <span class="fl">0</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -89,14 +90,18 @@ for. Also accepts a data frame/tibble with a `soc_id` column, from
 which the column is used automatically.</p></dd>
 
 
-<dt id="arg-var-id-category-type-search">var_id, category, type, search<a class="anchor" aria-label="anchor" href="#arg-var-id-category-type-search"></a></dt>
+<dt id="arg-var-id-category-type-search-dataset">var_id, category, type, search, dataset<a class="anchor" aria-label="anchor" href="#arg-var-id-category-type-search-dataset"></a></dt>
 <dd><p>Optional filters narrowing which
 variables to report on, passed straight to [dp_variables()] (see its
 documentation) and combined with AND. Unlike
 [get_cult_distance()]/[get_pairwise_cult_distance()]/
-[get_cultural_FST()], none is required here – with all four left
+[get_cultural_FST()], none is required here – with all five left
 `NULL` (the default), every variable in the catalogue is reported on,
-which is the point of an exploratory coverage check.</p></dd>
+which is the point of an exploratory coverage check. `dataset` restricts to
+variables from the given source dataset(s), e.g. `"ea"` – see
+[dp_datasets()]; since a society is only coded for its own dataset's
+variables, combining it with `category` avoids selecting hundreds of
+variables that are empty for your societies.</p></dd>
 
 
 <dt id="arg-min-pct">min_pct<a class="anchor" aria-label="anchor" href="#arg-min-pct"></a></dt>
@@ -129,6 +134,8 @@ explicitly coded "missing" does not count towards `n_coded`.</p>
 <span class="r-in"><span>  <span class="fu"><a href="dp_societies.html">dp_societies</a></span><span class="op">(</span>region <span class="op">=</span> <span class="st">"Southern Africa"</span><span class="op">)</span><span class="op">$</span><span class="va">soc_id</span>,</span></span>
 <span class="r-in"><span>  category <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Subsistence"</span><span class="op">)</span>, min_pct <span class="op">=</span> <span class="fl">80</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="co"># Ethnographic Atlas societies, Ethnographic Atlas variables only</span></span></span>
+<span class="r-in"><span><span class="fu">get_variable_coverage</span><span class="op">(</span><span class="fu"><a href="dp_societies.html">dp_societies</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"ea"</span><span class="op">)</span>, dataset <span class="op">=</span> <span class="st">"ea"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

@@ -72,6 +72,7 @@ what's available first.</p>
 <span>  category <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  search <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  dataset <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  format <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"long"</span>, <span class="st">"wide"</span><span class="op">)</span>,</span>
 <span>  society_info <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -88,12 +89,16 @@ column, from which the column is used automatically. Defaults to every
 society with coded cultural data (`type = "society"`).</p></dd>
 
 
-<dt id="arg-var-id-category-type-search">var_id, category, type, search<a class="anchor" aria-label="anchor" href="#arg-var-id-category-type-search"></a></dt>
+<dt id="arg-var-id-category-type-search-dataset">var_id, category, type, search, dataset<a class="anchor" aria-label="anchor" href="#arg-var-id-category-type-search-dataset"></a></dt>
 <dd><p>Optional variable-selection criteria,
 passed straight to [dp_variables()] and combined with AND – see its
 documentation for what each means (including [`contains()`][partial_matching] support for
 `category`, and a data frame/tibble with a `var_id` column for
-`var_id`). At least one must be supplied.</p></dd>
+`var_id`). `dataset` restricts to
+variables from the given source dataset(s), e.g. `"ea"` – see
+[dp_datasets()]; since a society is only coded for its own dataset's
+variables, combining it with `category` avoids selecting hundreds of
+variables that are empty for your societies. At least one must be supplied.</p></dd>
 
 
 <dt id="arg-format">format<a class="anchor" aria-label="anchor" href="#arg-format"></a></dt>
@@ -139,6 +144,7 @@ documentation for what each means (including [`contains()`][partial_matching] su
 <span class="r-in"><span><span class="fu">get_society_data</span><span class="op">(</span>soc_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B72"</span>, <span class="st">"B73"</span><span class="op">)</span>, var_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B001"</span>, <span class="st">"B004"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_society_data</span><span class="op">(</span>category <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Subsistence"</span><span class="op">)</span>, format <span class="op">=</span> <span class="st">"wide"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_society_data</span><span class="op">(</span>search <span class="op">=</span> <span class="st">"descent"</span>, type <span class="op">=</span> <span class="st">"Categorical"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">get_society_data</span><span class="op">(</span><span class="fu"><a href="dp_societies.html">dp_societies</a></span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"ea"</span><span class="op">)</span>, dataset <span class="op">=</span> <span class="st">"ea"</span>, category <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Marriage"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

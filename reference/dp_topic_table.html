@@ -45,7 +45,7 @@ which topics are broad and which are narrow before filtering by one.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_topic_table</span><span class="op">(</span>type <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_topic_table</span><span class="op">(</span>type <span class="op">=</span> <span class="cn">NULL</span>, dataset <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -58,6 +58,12 @@ which topics are broad and which are narrow before filtering by one.</p>
 [dp_topics()]/[dp_topic_list()] – see there for what it means to
 filter topics by type. Topics with no variable of the given type(s)
 are dropped entirely rather than shown with `n_variables = 0`.</p></dd>
+
+
+<dt id="arg-dataset">dataset<a class="anchor" aria-label="anchor" href="#arg-dataset"></a></dt>
+<dd><p>Optional; restrict to variables contributed by these
+source dataset(s), e.g. `"ea"` – passed straight to [dp_topics()];
+see [dp_datasets()] for the datasets available.</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -7,7 +7,7 @@ which topics are broad and which are narrow before filtering by one.
 ## Usage
 
 ``` r
-dp_topic_table(type = NULL)
+dp_topic_table(type = NULL, dataset = NULL)
 ```
 
 ## Arguments
@@ -20,6 +20,12 @@ dp_topic_table(type = NULL)
   it means to filter topics by type. Topics with no variable of the
   given type(s) are dropped entirely rather than shown with
   \`n_variables = 0\`.
+
+- dataset:
+
+  Optional; restrict to variables contributed by these source
+  dataset(s), e.g. \`"ea"\` – passed straight to \[dp_topics()\]; see
+  \[dp_datasets()\] for the datasets available.
 
 ## Value
 

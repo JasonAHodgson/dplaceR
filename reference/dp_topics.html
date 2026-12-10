@@ -57,7 +57,7 @@ single clean topic instead of the raw compound string.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_topics</span><span class="op">(</span>var_id <span class="op">=</span> <span class="cn">NULL</span>, topic <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_topics</span><span class="op">(</span>var_id <span class="op">=</span> <span class="cn">NULL</span>, topic <span class="op">=</span> <span class="cn">NULL</span>, type <span class="op">=</span> <span class="cn">NULL</span>, dataset <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -83,6 +83,13 @@ partial match – see Details.</p></dd>
 restricts which *variables* (and hence which variable/topic pairs)
 contribute to the result – a topic itself has no single type, since
 several variables of different types can share it.</p></dd>
+
+
+<dt id="arg-dataset">dataset<a class="anchor" aria-label="anchor" href="#arg-dataset"></a></dt>
+<dd><p>Optional; restrict to variables contributed by these
+source dataset(s), e.g. `"ea"` (see [dp_variables()] for the accepted
+forms, and [dp_datasets()] for the datasets available). Like `type`,
+applied before splitting `category` into topics.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -141,6 +148,21 @@ case-insensitive by default – `topic = contains("Wealth")` matches both
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">11</span> SCCS279 Inheritance rule for movable property [Note, identical to EA07… Weal…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">12</span> SCCS280 Inheritance distribution for real property (land) [Note, ident… Weal…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">13</span> SCCS281 Inheritance distribution for movable property [Note, identical… Weal…</span>
+<span class="r-in"><span><span class="fu">dp_topics</span><span class="op">(</span>dataset <span class="op">=</span> <span class="st">"ea"</span><span class="op">)</span> <span class="co"># topics covered by the Ethnographic Atlas</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 215 × 3</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    var_id var_name                              topic      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                 <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> EA001  Subsistence economy: gathering        Economy    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> EA001  Subsistence economy: gathering        Subsistence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> EA002  Subsistence economy: hunting          Economy    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> EA002  Subsistence economy: hunting          Subsistence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> EA003  Subsistence economy: fishing          Economy    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> EA003  Subsistence economy: fishing          Subsistence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> EA004  Subsistence economy: animal husbandry Economy    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> EA004  Subsistence economy: animal husbandry Subsistence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> EA005  Subsistence economy: agriculture      Economy    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> EA005  Subsistence economy: agriculture      Subsistence</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 205 more rows</span></span>
 <span class="r-in"><span><span class="fu">dp_topics</span><span class="op">(</span>type <span class="op">=</span> <span class="st">"Continuous"</span><span class="op">)</span> <span class="co"># topics carried by continuous variables only</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 208 × 3</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    var_id var_name                       topic      </span>

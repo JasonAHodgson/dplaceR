@@ -118,6 +118,8 @@ with D-PLACE.
 
 The source datasets and phylogenies contributed to D-PLACE.
 
+- [`dp_datasets()`](https://jasonahodgson.github.io/dplaceR/reference/dp_datasets.md)
+  : Describe and summarise the source datasets in D-PLACE
 - [`dp_contributions()`](https://jasonahodgson.github.io/dplaceR/reference/dp_contributions.md)
   : Browse D-PLACE dataset contributions (sources)
 

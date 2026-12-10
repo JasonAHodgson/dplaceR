@@ -4,12 +4,16 @@
 \alias{dp_topic_list}
 \title{List every topic used in D-PLACE's variable categories}
 \usage{
-dp_topic_list(type = NULL)
+dp_topic_list(type = NULL, dataset = NULL)
 }
 \arguments{
 \item{type}{Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Passed straight to
 [dp_topics()] -- see there for what it means to filter topics by type.}
+
+\item{dataset}{Optional; restrict to variables contributed by these
+source dataset(s), e.g. `"ea"` -- passed straight to [dp_topics()];
+see [dp_datasets()] for the datasets available.}
 }
 \value{
 A sorted character vector of every distinct topic (see

@@ -80,6 +80,16 @@
 #'   Matching rules. Requires the 'maps' package. Does not support
 #'   [`contains()`][partial_matching].
 #'
+#' @param dataset Optional; restrict to societies belonging to these source
+#'   dataset(s) -- a short dataset name such as `"ea"` or `"sccs"`
+#'   (case-insensitive), a full contribution ID such as
+#'   `"dplace-dataset-ea"`, or a selection helper such as
+#'   [`contains()`][partial_matching] (matched against the short names).
+#'   See [dp_datasets()] for the datasets available. An unrecognised name
+#'   is an error listing the valid ones.
+#'   This is the convenient form of `contribution_id` (which takes only
+#'   full contribution IDs, and matches nothing silently if misspelt); if
+#'   both are given, a society must satisfy both.
 #' @return A tibble of matching societies (see [dplace_societies] for
 #'   column definitions), plus a `country` column if `country` was
 #'   supplied.
@@ -93,6 +103,7 @@
 #' get_society(country = "Ethiopia")
 #' get_society(xd_id = "xd1") # !Kung, coded independently by 3 datasets
 #' get_society(lang_family = "Indo-European")
+#' get_society(dataset = "ea", region = contains("Africa"))
 #' }
 #'
 #' @export
@@ -101,7 +112,8 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
                          country = NULL, latitude = NULL, longitude = NULL,
                          main_focal_year = NULL, language_level_glottocodes = NULL,
                          contribution_id = NULL, xd_id = NULL, lang_family = NULL,
-                         lang_family_id = NULL) {
+                         lang_family_id = NULL, dataset = NULL) {
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts \"society\"/\"languoid\"")
   .gs_reject_helper(name, "name", "it's already a partial, case-insensitive match by default")
   .gs_reject_helper(country, "country", "it's already matched case-insensitively; pass plain country name(s) instead")
@@ -134,6 +146,9 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
   }
   if (!is.null(region)) {
     out <- out[.gs_match_column(out$region, region, "region"), , drop = FALSE]
+  }
+  if (!is.null(dataset)) {
+    out <- out[!is.na(out$contribution_id) & out$contribution_id %in% dataset, , drop = FALSE]
   }
   if (!is.null(contribution_id)) {
     out <- out[.gs_match_column(out$contribution_id, contribution_id, "contribution_id"), , drop = FALSE]

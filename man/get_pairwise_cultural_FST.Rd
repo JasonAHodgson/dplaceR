@@ -11,6 +11,7 @@ get_pairwise_cultural_FST(
   category = NULL,
   type = NULL,
   search = NULL,
+  dataset = NULL,
   type_aware = FALSE
 )
 }
@@ -22,13 +23,17 @@ Unknown IDs are dropped with a warning.}
 
 \item{group}{Assigns each society in `soc_id` to a group -- see Details.}
 
-\item{var_id, category, type, search}{Optional variable-selection criteria:
+\item{var_id, category, type, search, dataset}{Optional variable-selection criteria:
 `var_id` names variable ID(s) explicitly (also accepting a data
 frame/tibble with a `var_id` column), while `category`, `type`,
-and `search` select a subset by searching -- all four are passed
+`search`, and `dataset` select a subset by searching -- all five are passed
 straight to [dp_variables()] and combined with AND, like there
 (including [`contains()`][partial_matching] support for `category`). At least one must be
-supplied. `var_id` values not found (or not matched by the other
+supplied. `dataset` restricts to
+variables from the given source dataset(s), e.g. `"ea"` -- see
+[dp_datasets()]; since a society is only coded for its own dataset's
+variables, combining it with `category` avoids selecting hundreds of
+variables that are empty for your societies. `var_id` values not found (or not matched by the other
 criteria) are dropped with a warning.}
 
 \item{type_aware}{Logical; if `TRUE`, ordinal variables are scored by Qst

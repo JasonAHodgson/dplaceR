@@ -10,6 +10,7 @@ get_variable_coverage(
   category = NULL,
   type = NULL,
   search = NULL,
+  dataset = NULL,
   min_pct = 0
 )
 }
@@ -18,13 +19,17 @@ get_variable_coverage(
 for. Also accepts a data frame/tibble with a `soc_id` column, from
 which the column is used automatically.}
 
-\item{var_id, category, type, search}{Optional filters narrowing which
+\item{var_id, category, type, search, dataset}{Optional filters narrowing which
 variables to report on, passed straight to [dp_variables()] (see its
 documentation) and combined with AND. Unlike
 [get_cult_distance()]/[get_pairwise_cult_distance()]/
-[get_cultural_FST()], none is required here -- with all four left
+[get_cultural_FST()], none is required here -- with all five left
 `NULL` (the default), every variable in the catalogue is reported on,
-which is the point of an exploratory coverage check.}
+which is the point of an exploratory coverage check. `dataset` restricts to
+variables from the given source dataset(s), e.g. `"ea"` -- see
+[dp_datasets()]; since a society is only coded for its own dataset's
+variables, combining it with `category` avoids selecting hundreds of
+variables that are empty for your societies.}
 
 \item{min_pct}{Only return variables with at least this percentage of
 `soc_id` coded (`0`-`100`). Default `0` (no filtering -- includes
@@ -63,6 +68,8 @@ get_variable_coverage(
   dp_societies(region = "Southern Africa")$soc_id,
   category = contains("Subsistence"), min_pct = 80
 )
+# Ethnographic Atlas societies, Ethnographic Atlas variables only
+get_variable_coverage(dp_societies(dataset = "ea"), dataset = "ea")
 }
 
 }

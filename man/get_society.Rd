@@ -19,7 +19,8 @@ get_society(
   contribution_id = NULL,
   xd_id = NULL,
   lang_family = NULL,
-  lang_family_id = NULL
+  lang_family_id = NULL,
+  dataset = NULL
 )
 }
 \arguments{
@@ -59,6 +60,17 @@ isolate (e.g. `"Zuni"`) is its own top-level family. Named
 own "family" cultural/kinship variables, which mean something
 unrelated. See [dp_lang_family_list()] for the full list of available
 families.}
+
+\item{dataset}{Optional; restrict to societies belonging to these source
+dataset(s) -- a short dataset name such as `"ea"` or `"sccs"`
+(case-insensitive), a full contribution ID such as
+`"dplace-dataset-ea"`, or a selection helper such as
+[`contains()`][partial_matching] (matched against the short names).
+See [dp_datasets()] for the datasets available. An unrecognised name
+is an error listing the valid ones.
+This is the convenient form of `contribution_id` (which takes only
+full contribution IDs, and matches nothing silently if misspelt); if
+both are given, a society must satisfy both.}
 }
 \value{
 A tibble of matching societies (see [dplace_societies] for
@@ -122,6 +134,7 @@ get_society(latitude = c(3, 15), longitude = c(33, 48)) # rough Ethiopia box
 get_society(country = "Ethiopia")
 get_society(xd_id = "xd1") # !Kung, coded independently by 3 datasets
 get_society(lang_family = "Indo-European")
+get_society(dataset = "ea", region = contains("Africa"))
 }
 
 }

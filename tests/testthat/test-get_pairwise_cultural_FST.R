@@ -7,7 +7,7 @@ test_that("get_pairwise_cultural_FST validates its inputs", {
   )
   expect_error(
     get_pairwise_cultural_FST(c("B72", "B73"), group = "region"),
-    "Supply at least one of `var_id`, `category`, `type`, or `search`"
+    "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset`"
   )
   expect_error(
     get_pairwise_cultural_FST(c("B72", "B73"), group = c("x", "x"), var_id = "B004"),

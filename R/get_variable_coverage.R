@@ -20,13 +20,17 @@
 #' @param soc_id Character vector of D-PLACE society IDs to check coverage
 #'   for. Also accepts a data frame/tibble with a `soc_id` column, from
 #'   which the column is used automatically.
-#' @param var_id,category,type,search Optional filters narrowing which
+#' @param var_id,category,type,search,dataset Optional filters narrowing which
 #'   variables to report on, passed straight to [dp_variables()] (see its
 #'   documentation) and combined with AND. Unlike
 #'   [get_cult_distance()]/[get_pairwise_cult_distance()]/
-#'   [get_cultural_FST()], none is required here -- with all four left
+#'   [get_cultural_FST()], none is required here -- with all five left
 #'   `NULL` (the default), every variable in the catalogue is reported on,
-#'   which is the point of an exploratory coverage check.
+#'   which is the point of an exploratory coverage check. `dataset` restricts to
+#'   variables from the given source dataset(s), e.g. `"ea"` -- see
+#'   [dp_datasets()]; since a society is only coded for its own dataset's
+#'   variables, combining it with `category` avoids selecting hundreds of
+#'   variables that are empty for your societies.
 #' @param min_pct Only return variables with at least this percentage of
 #'   `soc_id` coded (`0`-`100`). Default `0` (no filtering -- includes
 #'   variables with zero coverage for this subset, which is itself useful
@@ -44,14 +48,18 @@
 #'   dp_societies(region = "Southern Africa")$soc_id,
 #'   category = contains("Subsistence"), min_pct = 80
 #' )
+#' # Ethnographic Atlas societies, Ethnographic Atlas variables only
+#' get_variable_coverage(dp_societies(dataset = "ea"), dataset = "ea")
 #' }
 #'
 #' @export
 get_variable_coverage <- function(soc_id, var_id = NULL, category = NULL,
-                                   type = NULL, search = NULL, min_pct = 0) {
+                                   type = NULL, search = NULL, dataset = NULL,
+                                  min_pct = 0) {
   # Must come first: resolves a selection helper (e.g. contains()) before
   # anything else touches `category` -- see .gs_resolve().
   category <- .gs_resolve(category, dplace_variables$category, "category")
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   if (length(soc_id) < 1) {
@@ -76,7 +84,10 @@ get_variable_coverage <- function(soc_id, var_id = NULL, category = NULL,
     stop("None of the requested society IDs were found.", call. = FALSE)
   }
 
-  vars <- dp_variables(var_id = var_id, category = category, type = type, search = search)
+  vars <- dp_variables(
+    var_id = var_id, category = category, type = type, search = search,
+    dataset = dataset
+  )
   if (!is.null(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {
@@ -87,7 +98,7 @@ get_variable_coverage <- function(soc_id, var_id = NULL, category = NULL,
     }
   }
   if (nrow(vars) < 1) {
-    stop("No variables matched the given var_id/category/type/search filters.", call. = FALSE)
+    stop("No variables matched the given var_id/category/type/search/dataset filters.", call. = FALSE)
   }
 
   vals <- dp_values(var_id = vars$var_id, soc_id = soc_id)

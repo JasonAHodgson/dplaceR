@@ -34,11 +34,15 @@
 #'   [dp_societies()]). Also accepts a data frame/tibble with a `soc_id`
 #'   column, from which the column is used automatically. Defaults to every
 #'   society with coded cultural data (`type = "society"`).
-#' @param var_id,category,type,search Optional variable-selection criteria,
+#' @param var_id,category,type,search,dataset Optional variable-selection criteria,
 #'   passed straight to [dp_variables()] and combined with AND -- see its
 #'   documentation for what each means (including [`contains()`][partial_matching] support for
 #'   `category`, and a data frame/tibble with a `var_id` column for
-#'   `var_id`). At least one must be supplied.
+#'   `var_id`). `dataset` restricts to
+#'   variables from the given source dataset(s), e.g. `"ea"` -- see
+#'   [dp_datasets()]; since a society is only coded for its own dataset's
+#'   variables, combining it with `category` avoids selecting hundreds of
+#'   variables that are empty for your societies. At least one must be supplied.
 #' @param format One of `"long"` (default) or `"wide"` -- see Details.
 #' @param society_info Logical; if `TRUE` (the default), join in society
 #'   `name` (as `society_name`), `latitude`, `longitude`, `glottocode`, and
@@ -51,30 +55,36 @@
 #' get_society_data(soc_id = c("B72", "B73"), var_id = c("B001", "B004"))
 #' get_society_data(category = contains("Subsistence"), format = "wide")
 #' get_society_data(search = "descent", type = "Categorical")
+#' get_society_data(dp_societies(dataset = "ea"), dataset = "ea", category = contains("Marriage"))
 #' }
 #'
 #' @export
 get_society_data <- function(soc_id = NULL, var_id = NULL, category = NULL,
-                              type = NULL, search = NULL,
+                              type = NULL, search = NULL, dataset = NULL,
                               format = c("long", "wide"),
                               society_info = TRUE) {
   # Must come first: resolves a selection helper (e.g. contains()) before
   # anything else touches `category` -- see .gs_resolve().
   category <- .gs_resolve(category, dplace_variables$category, "category")
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   format <- match.arg(format)
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
 
-  if (is.null(var_id) && is.null(category) && is.null(type) && is.null(search)) {
+  if (is.null(var_id) && is.null(category) && is.null(type) && is.null(search) &&
+        is.null(dataset)) {
     stop(
-      "Supply at least one of `var_id`, `category`, `type`, or `search` to ",
+      "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset` to ",
       "select which variables to include -- see dp_variables() or ",
       "dp_search_variables() to browse what's available first.", call. = FALSE
     )
   }
 
-  vars <- dp_variables(var_id = var_id, category = category, type = type, search = search)
+  vars <- dp_variables(
+    var_id = var_id, category = category, type = type, search = search,
+    dataset = dataset
+  )
   if (is.character(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {

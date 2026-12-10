@@ -101,8 +101,8 @@ get_variable_coverage <- function(soc_id, var_id = NULL, category = NULL,
     stop("No variables matched the given var_id/category/type/search/dataset filters.", call. = FALSE)
   }
 
-  vals <- dp_values(var_id = vars$var_id, soc_id = soc_id)
-  vals <- .cult_dist_drop_missing_sentinel(vals)
+  vals <- dp_values(var_id = vars$var_id, soc_id = soc_id, missing_as_na = FALSE)
+  vals <- .dp_drop_missing(vals)
 
   n_total <- length(soc_id)
   n_coded_by_var <- tapply(vals$soc_id, vals$var_id, function(x) length(unique(x)))

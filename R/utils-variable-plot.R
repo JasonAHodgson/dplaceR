@@ -50,8 +50,8 @@
 # .pvm_validate_soc_id(); returns a tibble(soc_id, .pvm_value) with exactly
 # one row per input soc_id (after any drop_na filtering).
 .pvm_coded_values <- function(soc_id, var_id, var_type, drop_na) {
-  vals <- dp_values(var_id = var_id, soc_id = soc_id)
-  vals <- .cult_dist_drop_missing_sentinel(vals)
+  vals <- dp_values(var_id = var_id, soc_id = soc_id, missing_as_na = FALSE)
+  vals <- .dp_drop_missing(vals)
   vals <- .cult_dist_collapse_duplicates(vals)
 
   codes <- dplace_codes[dplace_codes$var_id == var_id, c("code_id", "name", "ord")]
@@ -73,7 +73,7 @@
       # exclude the missing-data sentinel code from the level set itself --
       # not just from the data -- so it can't appear as a (nonsensical)
       # highest-ranked ordinal level
-      codes_real <- codes[!.cult_dist_is_missing_sentinel(codes$code_id), , drop = FALSE]
+      codes_real <- codes[!.dp_is_missing_code(codes$code_id), , drop = FALSE]
       lvl <- unique(codes_real$code_label[order(codes_real$ord)])
       out$.pvm_value <- factor(out$.pvm_value, levels = lvl, ordered = TRUE)
     }

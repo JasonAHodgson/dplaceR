@@ -4,7 +4,7 @@
 \alias{dp_variable_data}
 \title{Build an analysis-ready table for one or more variables}
 \usage{
-dp_variable_data(var_id, society_info = TRUE)
+dp_variable_data(var_id, society_info = TRUE, missing_as_na = TRUE)
 }
 \arguments{
 \item{var_id}{Character vector of variable ID(s). Also accepts a data
@@ -14,12 +14,25 @@ automatically.}
 \item{society_info}{Logical; if `TRUE` (the default), join in `name`,
 `latitude`, `longitude`, `glottocode`, and `region` from
 [dplace_societies].}
+
+\item{missing_as_na}{Logical; if `TRUE` (the default), an observation
+recorded with D-PLACE's dedicated missing-data code is returned as
+missing: its `value`, `code_id`, `code_label` and `code_ord` become `NA` (the row
+itself is kept, with its `year` and `source`). If `FALSE`, the code is
+returned exactly as D-PLACE recorded it. See [missing_data] for the
+rule dplaceR follows throughout.}
 }
 \value{
 A tibble with one row per society/variable value, including:
-  `soc_id`, `var_id`, `value` (raw), `code_id`, `code_label` (`NA` for
-  continuous variables), `year`, `source`, and (if `society_info = TRUE`)
-  `society_name`, `latitude`, `longitude`, `glottocode`, `region`.
+  `soc_id`, `var_id`, `value` (raw), `code_id`, `code_label`, `code_ord`,
+  `year`, `source`, and (if `society_info = TRUE`) `society_name`,
+  `latitude`, `longitude`, `glottocode`, `region`. `code_label` is the
+  human-readable label of the code and `code_ord` its position among the
+  variable's codes (see [dp_codes()]) -- for an ordinal variable, the
+  rank of the state on its scale, so `code_ord` is what to sort or
+  compare by. All three `code_*` columns are `NA` for continuous
+  variables. (For ordinal variables as ordered factors, one column per
+  variable, see [get_society_data()] with `format = "wide"`.)
 }
 \description{
 Joins the coded values for the given variable(s) to society information

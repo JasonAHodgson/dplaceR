@@ -179,8 +179,8 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
     culture, soc_id, var_id, modal, mode_ref_soc_id
   )
 
-  vals <- dp_values(var_id = var_id, soc_id = soc_id)
-  vals <- .cult_dist_drop_missing_sentinel(vals)
+  vals <- dp_values(var_id = var_id, soc_id = soc_id, missing_as_na = FALSE)
+  vals <- .dp_drop_missing(vals)
   vals <- .cult_dist_collapse_duplicates(vals)
 
   state_chr <- matrix(
@@ -347,8 +347,8 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
     if (nrow(cs) == 0) {
       stop("`culture` society ID not found: ", culture, call. = FALSE)
     }
-    cv <- dp_values(var_id = var_id, soc_id = culture)
-    cv <- .cult_dist_drop_missing_sentinel(cv)
+    cv <- dp_values(var_id = var_id, soc_id = culture, missing_as_na = FALSE)
+    cv <- .dp_drop_missing(cv)
     cv <- .cult_dist_collapse_duplicates(cv)
     profile <- stats::setNames(rep(NA_character_, length(var_id)), var_id)
     if (nrow(cv) > 0) {
@@ -381,8 +381,8 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
 # societies missing that variable from the vote. Ties broken alphabetically
 # with a warning; a variable with no data in ref_soc_id is NA.
 .cult_dist_modal_profile <- function(ref_soc_id, var_id) {
-  vals <- dp_values(var_id = var_id, soc_id = ref_soc_id)
-  vals <- .cult_dist_drop_missing_sentinel(vals)
+  vals <- dp_values(var_id = var_id, soc_id = ref_soc_id, missing_as_na = FALSE)
+  vals <- .dp_drop_missing(vals)
   vals <- .cult_dist_collapse_duplicates(vals)
 
   profile <- stats::setNames(rep(NA_character_, length(var_id)), var_id)

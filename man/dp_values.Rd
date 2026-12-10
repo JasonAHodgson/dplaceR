@@ -2,9 +2,9 @@
 % Please edit documentation in R/dp_values.R
 \name{dp_values}
 \alias{dp_values}
-\title{Look up raw coded values}
+\title{Look up coded values}
 \usage{
-dp_values(var_id = NULL, soc_id = NULL)
+dp_values(var_id = NULL, soc_id = NULL, missing_as_na = TRUE)
 }
 \arguments{
 \item{var_id}{Optional character vector of variable ID(s) to filter to.
@@ -14,9 +14,19 @@ column is used automatically.}
 \item{soc_id}{Optional character vector of society ID(s) to filter to.
 Also accepts a data frame/tibble with a `soc_id` column, from which the
 column is used automatically.}
+
+\item{missing_as_na}{Logical; if `TRUE` (the default), an observation
+recorded with D-PLACE's dedicated missing-data code is returned as
+missing: its `value` and `code_id` become `NA` (the row
+itself is kept, with its `year` and `source`). If `FALSE`, the code is
+returned exactly as D-PLACE recorded it. See [missing_data] for the
+rule dplaceR follows throughout.}
 }
 \value{
 A tibble of values (see [dplace_values] for column definitions).
+  With `missing_as_na = TRUE`, `code_id` is `NA` both for continuous
+  variables (which have no codes) and for observations recorded with
+  the missing-data code.
 }
 \description{
 Filter the long-format D-PLACE data table ([dplace_values]) by variable
@@ -26,5 +36,10 @@ information and (for categorical/ordinal variables) code labels, use
 }
 \examples{
 dp_values(var_id = "EA202", soc_id = "Sa1")
+
+# D-PLACE's missing-data code comes back as NA by default ...
+dp_values(var_id = "EA015", soc_id = c("Aa1", "Aa2", "Aa3"))
+# ... or exactly as recorded
+dp_values(var_id = "EA015", soc_id = c("Aa1", "Aa2", "Aa3"), missing_as_na = FALSE)
 
 }

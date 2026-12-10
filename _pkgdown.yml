@@ -78,6 +78,7 @@ reference:
   desc: >
     The source datasets and phylogenies contributed to D-PLACE.
   contents:
+  - dp_datasets
   - dp_contributions
 
 - title: Bundled data

@@ -21,29 +21,29 @@ dp_societies(
 - glottocode:
 
   Optional character vector of Glottocodes to filter to, or
-  \[contains()\] for a partial/regex match.
+  \[\`contains()\`\]\[partial_matching\] for a partial match.
 
 - region:
 
   Optional character vector of regions to filter to (matched exactly
   against the \`region\` column; see
   \`unique(dplace_societies\$region)\` for valid values), or
-  \[contains()\] for a partial/regex match – e.g. \`region =
-  contains("Africa")\`, since D-PLACE splits Africa into several regions
-  with no single \`"Africa"\` value.
+  \[\`contains()\`\]\[partial_matching\] for a partial match – e.g.
+  \`region = contains("Africa")\`, since D-PLACE splits Africa into
+  several regions with no single \`"Africa"\` value.
 
 - soc_id:
 
   Optional character vector of society IDs to filter to, or
-  \[contains()\] for a partial/regex match. Also accepts a data
-  frame/tibble with a \`soc_id\` column (e.g. an earlier
+  \[\`contains()\`\]\[partial_matching\] for a partial match. Also
+  accepts a data frame/tibble with a \`soc_id\` column (e.g. an earlier
   \`dp_societies()\` result passed straight through), from which the
   column is used automatically.
 
 - xd_id:
 
   Optional character vector of cross-dataset ID(s) to filter to, or
-  \[contains()\] for a partial/regex match – see
+  \[\`contains()\`\]\[partial_matching\] for a partial match – see
   \[get_related_societies()\] for finding a society's \`xd_id\` in the
   first place. Most societies have no \`xd_id\` (\`NA\`) and so never
   match.
@@ -52,7 +52,7 @@ dp_societies(
 
   Optional character vector of top-level language family name(s) to
   filter to (e.g. \`"Indo-European"\`, \`"Austronesian"\`), or
-  \[contains()\] for a partial/regex match – see
+  \[\`contains()\`\]\[partial_matching\] for a partial match – see
   \[dp_lang_family_list()\] for the full list of available families. An
   isolate (e.g. \`"Zuni"\`) is its own top-level family. Named
   \`lang_family\` (not plain \`family\`) to avoid clashing with
@@ -63,8 +63,8 @@ dp_societies(
 
   Optional character vector of top-level language family Glottocode(s)
   to filter to (e.g. \`"indo1319"\` for Indo-European), or
-  \[contains()\] for a partial/regex match – more stable than
-  \`lang_family\` across any future family renaming.
+  \[\`contains()\`\]\[partial_matching\] for a partial match – more
+  stable than \`lang_family\` across any future family renaming.
 
 - type:
 
@@ -72,7 +72,7 @@ dp_societies(
   (societies with coded cultural data). Use \`NULL\` to also include
   \`"languoid"\` rows (language varieties that appear only in a
   phylogeny, with no coded data of their own). Does not support
-  \[contains()\].
+  \[\`contains()\`\]\[partial_matching\].
 
 ## Value
 

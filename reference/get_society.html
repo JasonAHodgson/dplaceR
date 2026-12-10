@@ -72,8 +72,8 @@ combine with AND); omit (leave `NULL`) any you don't want to filter on.</p>
 
 
 <dl><dt id="arg-soc-id-glottocode-iso-code-region-contribution-id-language-level-glottocodes-xd-id">soc_id, glottocode, iso_code, region, contribution_id, language_level_glottocodes, xd_id<a class="anchor" aria-label="anchor" href="#arg-soc-id-glottocode-iso-code-region-contribution-id-language-level-glottocodes-xd-id"></a></dt>
-<dd><p>Optional character vector(s) for an exact match, or [contains()] for a
-partial/regex match – see Matching rules. `soc_id` also accepts a data
+<dd><p>Optional character vector(s) for an exact match, or [`contains()`][partial_matching] for a
+partial match – see Matching rules. `soc_id` also accepts a data
 frame/tibble with a `soc_id` column (e.g. an earlier `dp_societies()`/
 `get_society()` result passed straight through), from which the column
 is used automatically. `xd_id` is D-PLACE's cross-dataset identifier,
@@ -85,7 +85,7 @@ match.</p></dd>
 
 <dt id="arg-name">name<a class="anchor" aria-label="anchor" href="#arg-name"></a></dt>
 <dd><p>Optional case-insensitive partial match on society name –
-see Matching rules. Does not support [contains()] (it's already a
+see Matching rules. Does not support [`contains()`][partial_matching] (it's already a
 partial match).</p></dd>
 
 
@@ -93,13 +93,13 @@ partial match).</p></dd>
 <dd><p>Character; which row type(s) to include. Defaults to
 `"society"` (societies with coded cultural data, excluding the
 language-only "languoid" rows referenced only by a phylogeny); use
-`NULL` to include both. Does not support [contains()].</p></dd>
+`NULL` to include both. Does not support [`contains()`][partial_matching].</p></dd>
 
 
 <dt id="arg-country">country<a class="anchor" aria-label="anchor" href="#arg-country"></a></dt>
 <dd><p>Optional character vector of country name(s) – see
 Matching rules. Requires the 'maps' package. Does not support
-[contains()].</p></dd>
+[`contains()`][partial_matching].</p></dd>
 
 
 <dt id="arg-latitude-longitude-main-focal-year">latitude, longitude, main_focal_year<a class="anchor" aria-label="anchor" href="#arg-latitude-longitude-main-focal-year"></a></dt>
@@ -109,7 +109,7 @@ or `c(min, max)` (inclusive range) – see Matching rules.</p></dd>
 
 <dt id="arg-lang-family-lang-family-id">lang_family, lang_family_id<a class="anchor" aria-label="anchor" href="#arg-lang-family-lang-family-id"></a></dt>
 <dd><p>Optional character vector(s) for an
-exact match, or [contains()] for a partial/regex match – see Matching
+exact match, or [`contains()`][partial_matching] for a partial match – see Matching
 rules. `lang_family` is the society's top-level Glottolog language
 family name (e.g. `"Indo-European"`); `lang_family_id` its Glottocode
 (e.g. `"indo1319"`), more stable across any future family renaming. An
@@ -134,7 +134,7 @@ families.</p></dd>
 <dd><p>Exact match against one or more
     values (a society matches if its value is in the vector you supply)
     – or, for every one of these EXCEPT `type`, wrap the value(s) in
-    [contains()] for a partial/regex match instead (see below).</p></dd>
+    [`contains()`][partial_matching] for a partial match instead (see below).</p></dd>
 
   <dt>`name`</dt>
 <dd><p>Case-insensitive partial match (e.g. `name = "kung"`
@@ -157,12 +157,14 @@ families.</p></dd>
     the most expensive filter.</p></dd>
 
 
-</dl><p># Partial/regex matching ([contains()])
+</dl><p># Partial matching (`contains()` and the other selection helpers)
 D-PLACE's own categorical columns are often more fine-grained than you'd
 expect – there's no region literally called `"Africa"`, for instance,
 only sub-regions like `"Southern Africa"` and `"West Tropical Africa"`
-(see `unique(dplace_societies$region)`). Wrapping a value in [contains()]
-switches that argument from an exact match to a substring/regex match, so
+(see `unique(dplace_societies$region)`). Wrapping a value in [`contains()`][partial_matching]
+(or [starts_with()], [ends_with()], or [matches()] for a regular
+expression – see [partial_matching])
+switches that argument from an exact match to a partial match, so
 `get_society(region = contains("Africa"))` matches every region whose
 name contains "Africa", rather than matching nothing the way
 `region = "Africa"` would. This works for `soc_id`, `glottocode`,
@@ -177,7 +179,7 @@ arguments.</p>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu">get_society</span><span class="op">(</span>region <span class="op">=</span> <span class="st">"Southern Africa"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">get_society</span><span class="op">(</span>region <span class="op">=</span> <span class="fu"><a href="contains.html">contains</a></span><span class="op">(</span><span class="st">"Africa"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">get_society</span><span class="op">(</span>region <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Africa"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_society</span><span class="op">(</span>name <span class="op">=</span> <span class="st">"kung"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_society</span><span class="op">(</span>latitude <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">15</span><span class="op">)</span>, longitude <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">33</span>, <span class="fl">48</span><span class="op">)</span><span class="op">)</span> <span class="co"># rough Ethiopia box</span></span></span>
 <span class="r-in"><span><span class="fu">get_society</span><span class="op">(</span>country <span class="op">=</span> <span class="st">"Ethiopia"</span><span class="op">)</span></span></span>

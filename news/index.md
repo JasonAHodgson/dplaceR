@@ -62,7 +62,7 @@
   [`get_society_country()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_country.md)
   and the ‘maps’ package) applied last, after every other criterion has
   narrowed the search. All supplied criteria combine with AND.
-- [`contains()`](https://jasonahodgson.github.io/dplaceR/reference/contains.md)
+- [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html)
   switches an exact-match argument of
   [`get_society()`](https://jasonahodgson.github.io/dplaceR/reference/get_society.md)/
   [`dp_societies()`](https://jasonahodgson.github.io/dplaceR/reference/dp_societies.md)
@@ -128,7 +128,7 @@
   most recent (by year), with a warning.
 - [`dp_variables()`](https://jasonahodgson.github.io/dplaceR/reference/dp_variables.md)’s
   `category` argument now supports
-  [`contains()`](https://jasonahodgson.github.io/dplaceR/reference/contains.md)
+  [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html)
   for a partial/regex match, for the same reason `region` needed it:
   many `category` values are several topics joined with `", "` (e.g.
   `"Economy, Property, Subsistence"`), so an exact match like
@@ -168,7 +168,7 @@
   `"Wealth Transactions"`/`"Wealth transactions"`, `"War"`/`"Warfare"`),
   and both spellings appear as distinct topics rather than being
   silently merged – `topic` supports
-  [`contains()`](https://jasonahodgson.github.io/dplaceR/reference/contains.md)
+  [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html)
   (case-insensitive by default) to combine them yourself,
   e.g. `topic = contains("Wealth")`.
 - [`dp_topic_list()`](https://jasonahodgson.github.io/dplaceR/reference/dp_topic_list.md)
@@ -286,7 +286,7 @@
   and
   [`get_society()`](https://jasonahodgson.github.io/dplaceR/reference/get_society.md),
   with full
-  [`contains()`](https://jasonahodgson.github.io/dplaceR/reference/contains.md)
+  [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html)
   support, e.g. `get_society(xd_id = "xd1")`.
 - [`get_related_societies()`](https://jasonahodgson.github.io/dplaceR/reference/get_related_societies.md)
   finds every other society sharing a given society’s `xd_id` –
@@ -318,7 +318,7 @@
   and
   [`get_society()`](https://jasonahodgson.github.io/dplaceR/reference/get_society.md),
   with full
-  [`contains()`](https://jasonahodgson.github.io/dplaceR/reference/contains.md)
+  [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html)
   support – e.g. `get_society(lang_family = "Indo-European")` or
   `dp_societies(lang_family = contains("Austro"))` to match both
   Austroasiatic and Austronesian at once.
@@ -566,3 +566,44 @@
   `"Ordinal"` variable’s colour scale by rank rather than
   alphabetically). Both return a `ggplot` object, exactly like
   [`dp_map_societies()`](https://jasonahodgson.github.io/dplaceR/reference/dp_map_societies.md)/[`plot_variable_map()`](https://jasonahodgson.github.io/dplaceR/reference/plot_variable_map.md).
+- Breaking change: dplaceR no longer defines its own
+  [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html).
+  It shared a name with the tidyselect helper that dplyr and tidyr
+  re-export, so whichever package was attached last won: with dplyr
+  attached after dplaceR, `dp_societies(region = contains("Africa"))`
+  failed with a tidyselect error that never mentioned dplaceR, and with
+  dplaceR attached last, `dplyr::select(df, contains("x"))` broke
+  instead. dplaceR now uses tidyselect’s own selection helpers, and
+  re-exports
+  [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html),
+  [`starts_with()`](https://tidyselect.r-lib.org/reference/starts_with.html),
+  [`ends_with()`](https://tidyselect.r-lib.org/reference/starts_with.html),
+  and
+  [`matches()`](https://tidyselect.r-lib.org/reference/starts_with.html)
+  so they work with only dplaceR attached. Because these are the very
+  same objects dplyr and tidyr export, attaching those packages in any
+  order now causes no masking and no conflict. See the new
+  [`?partial_matching`](https://jasonahodgson.github.io/dplaceR/reference/partial_matching.md)
+  help page. What changes for existing code:
+  - [`contains()`](https://tidyselect.r-lib.org/reference/starts_with.html)
+    now matches literal text, not a regular expression, and has no
+    `fixed` argument. Use
+    [`matches()`](https://tidyselect.r-lib.org/reference/starts_with.html)
+    for a regular expression – e.g. `contains("^CARNEIRO")` becomes
+    `starts_with("CARNEIRO")` or `matches("^CARNEIRO")`.
+    `ignore.case = TRUE` remains the default.
+  - [`starts_with()`](https://tidyselect.r-lib.org/reference/starts_with.html)
+    and
+    [`ends_with()`](https://tidyselect.r-lib.org/reference/starts_with.html)
+    are newly available, and several helpers can be combined with
+    [`c()`](https://rdrr.io/r/base/c.html) (matched as OR).
+  - A helper must be written directly in the call (or passed straight
+    through a wrapper function’s argument); `x <- contains("Africa")` on
+    its own is an error, as it is for
+    [`dplyr::select()`](https://dplyr.tidyverse.org/reference/select.html).
+    Only the helper functions are supported, not the rest of
+    tidyselect’s selection syntax (`!`, `&`, `where()`, `all_of()`).
+  - An integer vector passed by mistake to a text filter (e.g.
+    `soc_id = 1:3`) is now an error, as any non-character value is.
+    ‘tidyselect’ is a new (lightweight) dependency; everything it needs
+    was already installed alongside ‘tibble’.

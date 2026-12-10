@@ -4,7 +4,6 @@
 <url><loc>https://jasonahodgson.github.io/dplaceR/authors.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/index.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/news/index.html</loc></url>
-<url><loc>https://jasonahodgson.github.io/dplaceR/reference/contains.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/dp_citation.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/dp_codes.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/dp_contributions.html</loc></url>
@@ -45,9 +44,11 @@
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/get_society_meta.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/get_variable_coverage.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/index.html</loc></url>
+<url><loc>https://jasonahodgson.github.io/dplaceR/reference/partial_matching.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/plot_distance_tree.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/plot_society_time.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/plot_variable_map.html</loc></url>
 <url><loc>https://jasonahodgson.github.io/dplaceR/reference/plot_variable_time.html</loc></url>
+<url><loc>https://jasonahodgson.github.io/dplaceR/reference/reexports.html</loc></url>
 </urlset>
 

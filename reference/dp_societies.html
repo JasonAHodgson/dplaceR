@@ -56,21 +56,21 @@
 
 <dl><dt id="arg-glottocode">glottocode<a class="anchor" aria-label="anchor" href="#arg-glottocode"></a></dt>
 <dd><p>Optional character vector of Glottocodes to filter to,
-or [contains()] for a partial/regex match.</p></dd>
+or [`contains()`][partial_matching] for a partial match.</p></dd>
 
 
 <dt id="arg-region">region<a class="anchor" aria-label="anchor" href="#arg-region"></a></dt>
 <dd><p>Optional character vector of regions to filter to (matched
 exactly against the `region` column; see
-`unique(dplace_societies$region)` for valid values), or [contains()]
-for a partial/regex match – e.g. `region = contains("Africa")`, since
+`unique(dplace_societies$region)` for valid values), or [`contains()`][partial_matching]
+for a partial match – e.g. `region = contains("Africa")`, since
 D-PLACE splits Africa into several regions with no single `"Africa"`
 value.</p></dd>
 
 
 <dt id="arg-soc-id">soc_id<a class="anchor" aria-label="anchor" href="#arg-soc-id"></a></dt>
 <dd><p>Optional character vector of society IDs to filter to, or
-[contains()] for a partial/regex match. Also accepts a data
+[`contains()`][partial_matching] for a partial match. Also accepts a data
 frame/tibble with a `soc_id` column (e.g. an earlier `dp_societies()`
 result passed straight through), from which the column is used
 automatically.</p></dd>
@@ -78,7 +78,7 @@ automatically.</p></dd>
 
 <dt id="arg-xd-id">xd_id<a class="anchor" aria-label="anchor" href="#arg-xd-id"></a></dt>
 <dd><p>Optional character vector of cross-dataset ID(s) to filter
-to, or [contains()] for a partial/regex match – see
+to, or [`contains()`][partial_matching] for a partial match – see
 [get_related_societies()] for finding a society's `xd_id` in the first
 place. Most societies have no `xd_id` (`NA`) and so never match.</p></dd>
 
@@ -86,7 +86,7 @@ place. Most societies have no `xd_id` (`NA`) and so never match.</p></dd>
 <dt id="arg-lang-family">lang_family<a class="anchor" aria-label="anchor" href="#arg-lang-family"></a></dt>
 <dd><p>Optional character vector of top-level language family
 name(s) to filter to (e.g. `"Indo-European"`, `"Austronesian"`), or
-[contains()] for a partial/regex match – see [dp_lang_family_list()]
+[`contains()`][partial_matching] for a partial match – see [dp_lang_family_list()]
 for the full list of available families. An isolate (e.g. `"Zuni"`) is
 its own top-level family. Named `lang_family` (not plain `family`) to
 avoid clashing with D-PLACE's own "family" cultural/kinship variables,
@@ -96,7 +96,7 @@ which mean something unrelated.</p></dd>
 <dt id="arg-lang-family-id">lang_family_id<a class="anchor" aria-label="anchor" href="#arg-lang-family-id"></a></dt>
 <dd><p>Optional character vector of top-level language
 family Glottocode(s) to filter to (e.g. `"indo1319"` for
-Indo-European), or [contains()] for a partial/regex match – more
+Indo-European), or [`contains()`][partial_matching] for a partial match – more
 stable than `lang_family` across any future family renaming.</p></dd>
 
 
@@ -105,7 +105,7 @@ stable than `lang_family` across any future family renaming.</p></dd>
 `"society"` (societies with coded cultural data). Use `NULL` to also
 include `"languoid"` rows (language varieties that appear only in a
 phylogeny, with no coded data of their own). Does not support
-[contains()].</p></dd>
+[`contains()`][partial_matching].</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -133,7 +133,7 @@ phylogeny, with no coded data of their own). Does not support
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 37 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: main_focal_year &lt;int&gt;, language_level_glottocodes &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   contribution_id &lt;chr&gt;, xd_id &lt;chr&gt;, lang_family_id &lt;chr&gt;, lang_family &lt;chr&gt;</span></span>
-<span class="r-in"><span><span class="fu">dp_societies</span><span class="op">(</span>region <span class="op">=</span> <span class="fu"><a href="contains.html">contains</a></span><span class="op">(</span><span class="st">"Africa"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">dp_societies</span><span class="op">(</span>region <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Africa"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 707 × 14</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    soc_id name    latitude longitude glottocode iso_code region            type </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>
@@ -188,7 +188,7 @@ phylogeny, with no coded data of their own). Does not support
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 157 more rows</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 6 more variables: main_focal_year &lt;int&gt;, language_level_glottocodes &lt;chr&gt;,</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   contribution_id &lt;chr&gt;, xd_id &lt;chr&gt;, lang_family_id &lt;chr&gt;, lang_family &lt;chr&gt;</span></span>
-<span class="r-in"><span><span class="fu">dp_societies</span><span class="op">(</span>lang_family <span class="op">=</span> <span class="fu"><a href="contains.html">contains</a></span><span class="op">(</span><span class="st">"Austro"</span><span class="op">)</span><span class="op">)</span> <span class="co"># Austronesian AND Austroasiatic</span></span></span>
+<span class="r-in"><span><span class="fu">dp_societies</span><span class="op">(</span>lang_family <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Austro"</span><span class="op">)</span><span class="op">)</span> <span class="co"># Austronesian AND Austroasiatic</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 272 × 14</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    soc_id name             latitude longitude glottocode iso_code region   type </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span></span>

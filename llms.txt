@@ -197,8 +197,16 @@ links, country lookup, and language-family classification.
   : Browse or filter D-PLACE societies
 - [`get_society()`](https://jasonahodgson.github.io/dplaceR/reference/get_society.md)
   : Search for societies matching metadata criteria
-- [`contains()`](https://jasonahodgson.github.io/dplaceR/reference/contains.md)
-  : Partial or regex matching for society search functions
+- [`partial_matching`](https://jasonahodgson.github.io/dplaceR/reference/partial_matching.md)
+  [`partial-matching`](https://jasonahodgson.github.io/dplaceR/reference/partial_matching.md)
+  [`selection-helpers`](https://jasonahodgson.github.io/dplaceR/reference/partial_matching.md)
+  : Partial and pattern matching in dplaceR's search arguments
+- [`reexports`](https://jasonahodgson.github.io/dplaceR/reference/reexports.md)
+  [`contains`](https://jasonahodgson.github.io/dplaceR/reference/reexports.md)
+  [`starts_with`](https://jasonahodgson.github.io/dplaceR/reference/reexports.md)
+  [`ends_with`](https://jasonahodgson.github.io/dplaceR/reference/reexports.md)
+  [`matches`](https://jasonahodgson.github.io/dplaceR/reference/reexports.md)
+  : Objects exported from other packages
 - [`get_related_societies()`](https://jasonahodgson.github.io/dplaceR/reference/get_related_societies.md)
   : Find other societies coded from the same real-world group
 - [`get_society_country()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_country.md)

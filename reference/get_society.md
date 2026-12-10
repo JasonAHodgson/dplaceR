@@ -33,32 +33,35 @@ get_society(
 - soc_id, glottocode, iso_code, region, contribution_id,
   language_level_glottocodes, xd_id:
 
-  Optional character vector(s) for an exact match, or \[contains()\] for
-  a partial/regex match – see Matching rules. \`soc_id\` also accepts a
-  data frame/tibble with a \`soc_id\` column (e.g. an earlier
-  \`dp_societies()\`/ \`get_society()\` result passed straight through),
-  from which the column is used automatically. \`xd_id\` is D-PLACE's
-  cross-dataset identifier, shared by societies from different datasets
-  that code the same real-world group – see \[get_related_societies()\]
-  for finding one in the first place. Most societies have no \`xd_id\`
-  (\`NA\`) and so never match.
+  Optional character vector(s) for an exact match, or
+  \[\`contains()\`\]\[partial_matching\] for a partial match – see
+  Matching rules. \`soc_id\` also accepts a data frame/tibble with a
+  \`soc_id\` column (e.g. an earlier \`dp_societies()\`/
+  \`get_society()\` result passed straight through), from which the
+  column is used automatically. \`xd_id\` is D-PLACE's cross-dataset
+  identifier, shared by societies from different datasets that code the
+  same real-world group – see \[get_related_societies()\] for finding
+  one in the first place. Most societies have no \`xd_id\` (\`NA\`) and
+  so never match.
 
 - name:
 
   Optional case-insensitive partial match on society name – see Matching
-  rules. Does not support \[contains()\] (it's already a partial match).
+  rules. Does not support \[\`contains()\`\]\[partial_matching\] (it's
+  already a partial match).
 
 - type:
 
   Character; which row type(s) to include. Defaults to \`"society"\`
   (societies with coded cultural data, excluding the language-only
   "languoid" rows referenced only by a phylogeny); use \`NULL\` to
-  include both. Does not support \[contains()\].
+  include both. Does not support \[\`contains()\`\]\[partial_matching\].
 
 - country:
 
   Optional character vector of country name(s) – see Matching rules.
-  Requires the 'maps' package. Does not support \[contains()\].
+  Requires the 'maps' package. Does not support
+  \[\`contains()\`\]\[partial_matching\].
 
 - latitude, longitude, main_focal_year:
 
@@ -67,16 +70,16 @@ get_society(
 
 - lang_family, lang_family_id:
 
-  Optional character vector(s) for an exact match, or \[contains()\] for
-  a partial/regex match – see Matching rules. \`lang_family\` is the
-  society's top-level Glottolog language family name (e.g.
-  \`"Indo-European"\`); \`lang_family_id\` its Glottocode (e.g.
-  \`"indo1319"\`), more stable across any future family renaming. An
-  isolate (e.g. \`"Zuni"\`) is its own top-level family. Named
-  \`lang_family\*\` (not plain \`family\`) to avoid clashing with
-  D-PLACE's own "family" cultural/kinship variables, which mean
-  something unrelated. See \[dp_lang_family_list()\] for the full list
-  of available families.
+  Optional character vector(s) for an exact match, or
+  \[\`contains()\`\]\[partial_matching\] for a partial match – see
+  Matching rules. \`lang_family\` is the society's top-level Glottolog
+  language family name (e.g. \`"Indo-European"\`); \`lang_family_id\`
+  its Glottocode (e.g. \`"indo1319"\`), more stable across any future
+  family renaming. An isolate (e.g. \`"Zuni"\`) is its own top-level
+  family. Named \`lang_family\*\` (not plain \`family\`) to avoid
+  clashing with D-PLACE's own "family" cultural/kinship variables, which
+  mean something unrelated. See \[dp_lang_family_list()\] for the full
+  list of available families.
 
 ## Value
 
@@ -93,8 +96,8 @@ definitions), plus a \`country\` column if \`country\` was supplied.
 
   Exact match against one or more values (a society matches if its value
   is in the vector you supply) – or, for every one of these EXCEPT
-  \`type\`, wrap the value(s) in \[contains()\] for a partial/regex
-  match instead (see below).
+  \`type\`, wrap the value(s) in \[\`contains()\`\]\[partial_matching\]
+  for a partial match instead (see below).
 
 - \`name\`:
 
@@ -119,15 +122,17 @@ definitions), plus a \`country\` column if \`country\` was supplied.
   already matched every other criterion, since it's the most expensive
   filter.
 
-\# Partial/regex matching (\[contains()\]) D-PLACE's own categorical
-columns are often more fine-grained than you'd expect – there's no
-region literally called \`"Africa"\`, for instance, only sub-regions
-like \`"Southern Africa"\` and \`"West Tropical Africa"\` (see
-\`unique(dplace_societies\$region)\`). Wrapping a value in
-\[contains()\] switches that argument from an exact match to a
-substring/regex match, so \`get_society(region = contains("Africa"))\`
-matches every region whose name contains "Africa", rather than matching
-nothing the way \`region = "Africa"\` would. This works for \`soc_id\`,
+\# Partial matching (\`contains()\` and the other selection helpers)
+D-PLACE's own categorical columns are often more fine-grained than you'd
+expect – there's no region literally called \`"Africa"\`, for instance,
+only sub-regions like \`"Southern Africa"\` and \`"West Tropical
+Africa"\` (see \`unique(dplace_societies\$region)\`). Wrapping a value
+in \[\`contains()\`\]\[partial_matching\] (or \[starts_with()\],
+\[ends_with()\], or \[matches()\] for a regular expression – see
+\[partial_matching\]) switches that argument from an exact match to a
+partial match, so \`get_society(region = contains("Africa"))\` matches
+every region whose name contains "Africa", rather than matching nothing
+the way \`region = "Africa"\` would. This works for \`soc_id\`,
 \`glottocode\`, \`iso_code\`, \`region\`, \`contribution_id\`,
 \`language_level_glottocodes\`, \`xd_id\`, \`lang_family\`, and
 \`lang_family_id\`; it isn't supported for \`type\` (a fixed two-value

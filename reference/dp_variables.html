@@ -56,7 +56,7 @@ the column is used automatically.</p></dd>
 <dt id="arg-category">category<a class="anchor" aria-label="anchor" href="#arg-category"></a></dt>
 <dd><p>Optional character vector of categories to filter to
 (matched exactly; see `unique(dplace_variables$category)` for valid
-values), or [contains()] for a partial/regex match. Many `category`
+values), or [`contains()`][partial_matching] for a partial match. Many `category`
 values are several topics joined with `", "` (e.g.
 `"Economy, Property, Subsistence"`), so an exact match like
 `category = "Subsistence"` misses those – use
@@ -67,7 +67,7 @@ string that mentions the term.</p></dd>
 <dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
 <dd><p>Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
-[contains()].</p></dd>
+[`contains()`][partial_matching].</p></dd>
 
 
 <dt id="arg-search">search<a class="anchor" aria-label="anchor" href="#arg-search"></a></dt>
@@ -98,7 +98,7 @@ string that mentions the term.</p></dd>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> CARNEIRO4_009 Increasing cu… Area of cu… Subsist… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> CARNEIRO4_010 Reclamation o… Reclamatio… Subsist… Cate… <span style="color: #BB0000;">NA</span>    dplace-dataset…</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 59 more rows</span></span>
-<span class="r-in"><span><span class="fu">dp_variables</span><span class="op">(</span>category <span class="op">=</span> <span class="fu"><a href="contains.html">contains</a></span><span class="op">(</span><span class="st">"Subsistence"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">dp_variables</span><span class="op">(</span>category <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Subsistence"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 294 × 7</span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    var_id        name           description category type  unit  contribution_id</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          </span>

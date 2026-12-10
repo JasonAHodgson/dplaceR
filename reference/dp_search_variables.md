@@ -20,7 +20,8 @@ dp_search_variables(keyword, type = NULL)
 
   Optional character vector restricting to variable type(s):
   \`"Categorical"\`, \`"Ordinal"\`, and/or \`"Continuous"\`. Does not
-  support \[contains()\]. Passed straight to \[dp_variables()\].
+  support \[\`contains()\`\]\[partial_matching\]. Passed straight to
+  \[dp_variables()\].
 
 ## Value
 

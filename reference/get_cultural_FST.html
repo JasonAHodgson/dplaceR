@@ -98,7 +98,7 @@ Unknown IDs are dropped with a warning.</p></dd>
 frame/tibble with a `var_id` column), while `category`, `type`,
 and `search` select a subset by searching – all four are passed
 straight to [dp_variables()] and combined with AND, like there
-(including [contains()] support for `category`). At least one must be
+(including [`contains()`][partial_matching] support for `category`). At least one must be
 supplied. `var_id` values not found (or not matched by the other
 criteria) are dropped with a warning.</p></dd>
 
@@ -209,7 +209,7 @@ result might reflect shared descent rather than independent divergence.</p>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
 <span class="r-in"><span><span class="fu">get_cultural_FST</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="fu"><a href="dp_societies.html">dp_societies</a></span><span class="op">(</span>lang_family <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Indo-European"</span>, <span class="st">"Afro-Asiatic"</span><span class="op">)</span><span class="op">)</span><span class="op">$</span><span class="va">soc_id</span>,</span></span>
-<span class="r-in"><span>  group <span class="op">=</span> <span class="st">"lang_family"</span>, category <span class="op">=</span> <span class="fu"><a href="contains.html">contains</a></span><span class="op">(</span><span class="st">"Subsistence"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  group <span class="op">=</span> <span class="st">"lang_family"</span>, category <span class="op">=</span> <span class="fu"><a href="https://tidyselect.r-lib.org/reference/starts_with.html" class="external-link">contains</a></span><span class="op">(</span><span class="st">"Subsistence"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>

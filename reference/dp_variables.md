@@ -21,17 +21,18 @@ dp_variables(var_id = NULL, category = NULL, type = NULL, search = NULL)
 
   Optional character vector of categories to filter to (matched exactly;
   see \`unique(dplace_variables\$category)\` for valid values), or
-  \[contains()\] for a partial/regex match. Many \`category\` values are
-  several topics joined with \`", "\` (e.g. \`"Economy, Property,
-  Subsistence"\`), so an exact match like \`category = "Subsistence"\`
-  misses those – use \`category = contains("Subsistence")\` instead to
-  match any category string that mentions the term.
+  \[\`contains()\`\]\[partial_matching\] for a partial match. Many
+  \`category\` values are several topics joined with \`", "\` (e.g.
+  \`"Economy, Property, Subsistence"\`), so an exact match like
+  \`category = "Subsistence"\` misses those – use \`category =
+  contains("Subsistence")\` instead to match any category string that
+  mentions the term.
 
 - type:
 
   Optional character vector restricting to variable type(s):
   \`"Categorical"\`, \`"Ordinal"\`, and/or \`"Continuous"\`. Does not
-  support \[contains()\].
+  support \[\`contains()\`\]\[partial_matching\].
 
 - search:
 

@@ -7,7 +7,7 @@ test_that("get_pairwise_cult_distance validates its inputs", {
                "duplicate")
   expect_error(
     get_pairwise_cult_distance(c("B72", "B73")),
-    "Supply at least one of `var_id`, `category`, `type`, or `search`"
+    "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset`"
   )
 })
 

@@ -10,7 +10,7 @@ test_that("get_cult_distance validates its inputs", {
   )
   expect_error(
     get_cult_distance("B72", "B73"),
-    "Supply at least one of `var_id`, `category`, `type`, or `search`"
+    "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset`"
   )
 })
 

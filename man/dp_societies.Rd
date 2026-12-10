@@ -11,7 +11,8 @@ dp_societies(
   xd_id = NULL,
   lang_family = NULL,
   lang_family_id = NULL,
-  type = "society"
+  type = "society",
+  dataset = NULL
 )
 }
 \arguments{
@@ -54,6 +55,14 @@ stable than `lang_family` across any future family renaming.}
 include `"languoid"` rows (language varieties that appear only in a
 phylogeny, with no coded data of their own). Does not support
 [`contains()`][partial_matching].}
+
+\item{dataset}{Optional; restrict to societies belonging to these source
+dataset(s) -- a short dataset name such as `"ea"` or `"sccs"`
+(case-insensitive), a full contribution ID such as
+`"dplace-dataset-ea"`, or a selection helper such as
+[`contains()`][partial_matching] (matched against the short names).
+See [dp_datasets()] for the datasets available. An unrecognised name
+is an error listing the valid ones.}
 }
 \value{
 A tibble of societies, one row per society (see
@@ -68,6 +77,7 @@ dp_societies(region = contains("Africa"))
 dp_societies(glottocode = "juho1239")
 dp_societies(xd_id = "xd1") # !Kung, coded independently by 3 datasets
 dp_societies(lang_family = "Indo-European")
+dp_societies(dataset = "sccs") # the Standard Cross-Cultural Sample's societies
 dp_societies(lang_family = contains("Austro")) # Austronesian AND Austroasiatic
 
 }

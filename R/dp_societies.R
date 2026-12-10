@@ -34,6 +34,13 @@
 #'   phylogeny, with no coded data of their own). Does not support
 #'   [`contains()`][partial_matching].
 #'
+#' @param dataset Optional; restrict to societies belonging to these source
+#'   dataset(s) -- a short dataset name such as `"ea"` or `"sccs"`
+#'   (case-insensitive), a full contribution ID such as
+#'   `"dplace-dataset-ea"`, or a selection helper such as
+#'   [`contains()`][partial_matching] (matched against the short names).
+#'   See [dp_datasets()] for the datasets available. An unrecognised name
+#'   is an error listing the valid ones.
 #' @return A tibble of societies, one row per society (see
 #'   [dplace_societies] for column definitions).
 #'
@@ -43,12 +50,15 @@
 #' dp_societies(glottocode = "juho1239")
 #' dp_societies(xd_id = "xd1") # !Kung, coded independently by 3 datasets
 #' dp_societies(lang_family = "Indo-European")
+#' dp_societies(dataset = "sccs") # the Standard Cross-Cultural Sample's societies
 #' dp_societies(lang_family = contains("Austro")) # Austronesian AND Austroasiatic
 #'
 #' @export
 dp_societies <- function(glottocode = NULL, region = NULL, soc_id = NULL,
                           xd_id = NULL, lang_family = NULL,
-                          lang_family_id = NULL, type = "society") {
+                          lang_family_id = NULL, type = "society",
+                          dataset = NULL) {
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts \"society\"/\"languoid\"")
   soc_id <- .gs_resolve_ids(soc_id, dplace_societies$soc_id, "soc_id", "soc_id")
   glottocode <- .gs_resolve(glottocode, dplace_societies$glottocode, "glottocode")
@@ -79,6 +89,9 @@ dp_societies <- function(glottocode = NULL, region = NULL, soc_id = NULL,
   }
   if (!is.null(lang_family_id)) {
     out <- out[.gs_match_column(out$lang_family_id, lang_family_id, "lang_family_id"), , drop = FALSE]
+  }
+  if (!is.null(dataset)) {
+    out <- out[!is.na(out$contribution_id) & out$contribution_id %in% dataset, , drop = FALSE]
   }
 
   tibble::as_tibble(out)

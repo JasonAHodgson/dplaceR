@@ -4,7 +4,7 @@
 \alias{dp_topic_table}
 \title{Count how many variables carry each topic}
 \usage{
-dp_topic_table(type = NULL)
+dp_topic_table(type = NULL, dataset = NULL)
 }
 \arguments{
 \item{type}{Optional character vector restricting to variable type(s):
@@ -12,6 +12,10 @@ dp_topic_table(type = NULL)
 [dp_topics()]/[dp_topic_list()] -- see there for what it means to
 filter topics by type. Topics with no variable of the given type(s)
 are dropped entirely rather than shown with `n_variables = 0`.}
+
+\item{dataset}{Optional; restrict to variables contributed by these
+source dataset(s), e.g. `"ea"` -- passed straight to [dp_topics()];
+see [dp_datasets()] for the datasets available.}
 }
 \value{
 A tibble with one row per topic, in the same order as

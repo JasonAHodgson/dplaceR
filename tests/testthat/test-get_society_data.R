@@ -1,7 +1,7 @@
 test_that("get_society_data requires at least one variable-selection criterion", {
   expect_error(
     get_society_data(soc_id = "B72"),
-    "Supply at least one of `var_id`, `category`, `type`, or `search`"
+    "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset`"
   )
 })
 

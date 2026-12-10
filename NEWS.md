@@ -439,3 +439,39 @@
     `soc_id = 1:3`) is now an error, as any non-character value is.
   'tidyselect' is a new (lightweight) dependency; everything it needs was
   already installed alongside 'tibble'.
+* New `dataset` argument for filtering by source dataset, since each D-PLACE
+  society belongs to exactly one dataset and is coded only for that
+  dataset's own variables (plus the environmental datasets'). Previously the
+  only way to restrict variables to one dataset was to filter
+  `dplace_variables` on `contribution_id` by hand, and a search such as
+  `category = contains("Marriage")` for Ethnographic Atlas societies
+  silently selected hundreds of Standard Cross-Cultural Sample and Western
+  North American Indians variables that are all empty for them. `dataset`
+  takes a short dataset name (`"ea"`, `"sccs"`, ...; case-insensitive), a
+  full contribution ID (`"dplace-dataset-ea"`), or a selection helper
+  matched against the short names, and -- unlike the other text filters --
+  an unrecognised name is an error listing the valid ones rather than a
+  silent zero-row result. Available on:
+  * `dp_variables()`, `dp_search_variables()`, `dp_topics()`,
+    `dp_topic_list()`, `dp_topic_table()` (which variables);
+  * `get_society_data()`, `get_variable_coverage()`, `get_cult_distance()`,
+    `get_pairwise_cult_distance()`, `get_cultural_FST()`,
+    `get_pairwise_cultural_FST()`, as a fifth variable-selection criterion
+    alongside `var_id`/`category`/`type`/`search` (and sufficient on its own
+    where one of them is required);
+  * `dp_societies()` and `get_society()` (which societies).
+    `get_society()`'s existing `contribution_id` argument is unchanged.
+  In the six functions in the second group, `dataset` was added directly
+  after `search`, so any existing call passing a later argument (e.g.
+  `modal`, `missing`, `format`, `min_pct`) *by position* needs that argument
+  named.
+* `dp_datasets()` describes and summarises the source datasets: one row per
+  dataset with its short name (as accepted by `dataset`), title, whether it
+  is `"cultural"` (contributes its own societies) or `"environmental"`
+  (contributes variables only), how many societies and variables it
+  contributes (by variable type), how many societies its variables are
+  actually coded for and which dataset(s) those societies belong to, how
+  many of its societies are cross-linked to another dataset by `xd_id`, the
+  range of its societies' focal years, and its description, citation and
+  DOI. `dp_datasets("ea")` (or any other form `dataset` accepts) returns
+  just the row(s) asked for.

@@ -4,7 +4,7 @@
 \alias{dp_search_variables}
 \title{Search D-PLACE variables by keyword}
 \usage{
-dp_search_variables(keyword, type = NULL)
+dp_search_variables(keyword, type = NULL, dataset = NULL)
 }
 \arguments{
 \item{keyword}{A search term matched (case-insensitively) against
@@ -13,6 +13,10 @@ variable names and descriptions.}
 \item{type}{Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
 [`contains()`][partial_matching]. Passed straight to [dp_variables()].}
+
+\item{dataset}{Optional; restrict to variables contributed by these
+source dataset(s), e.g. `"ea"` -- passed straight to [dp_variables()];
+see there, and [dp_datasets()] for the datasets available.}
 }
 \value{
 A tibble of matching variables (see [dplace_variables] for column
@@ -24,5 +28,6 @@ A thin, more discoverable wrapper around `dp_variables(search = keyword)`.
 \examples{
 dp_search_variables("marriage")
 dp_search_variables("descent", type = "Categorical")
+dp_search_variables("marriage", dataset = "ea")
 
 }

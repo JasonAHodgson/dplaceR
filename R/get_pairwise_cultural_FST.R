@@ -31,10 +31,12 @@
 #'
 #' @export
 get_pairwise_cultural_FST <- function(soc_id, group, var_id = NULL, category = NULL,
-                                       type = NULL, search = NULL, type_aware = FALSE) {
+                                       type = NULL, search = NULL, dataset = NULL,
+                                      type_aware = FALSE) {
   # Must come first: resolves a selection helper (e.g. contains()) before
   # anything else touches `category` -- see .gs_resolve().
   category <- .gs_resolve(category, dplace_variables$category, "category")
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
@@ -48,12 +50,13 @@ get_pairwise_cultural_FST <- function(soc_id, group, var_id = NULL, category = N
   if (!is.null(var_id) && length(var_id) < 1) {
     stop(
       "`var_id` must contain at least one variable ID (or be omitted to ",
-      "select via `category`/`type`/`search` instead).", call. = FALSE
+      "select via `category`/`type`/`search`/`dataset` instead).", call. = FALSE
     )
   }
-  if (is.null(var_id) && is.null(category) && is.null(type) && is.null(search)) {
+  if (is.null(var_id) && is.null(category) && is.null(type) && is.null(search) &&
+        is.null(dataset)) {
     stop(
-      "Supply at least one of `var_id`, `category`, `type`, or `search` to ",
+      "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset` to ",
       "select which variables to include -- see dp_variables() or ",
       "dp_search_variables() to browse what's available first.", call. = FALSE
     )
@@ -92,7 +95,10 @@ get_pairwise_cultural_FST <- function(soc_id, group, var_id = NULL, category = N
     )
   }
 
-  vars <- dp_variables(var_id = var_id, category = category, type = type, search = search)
+  vars <- dp_variables(
+    var_id = var_id, category = category, type = type, search = search,
+    dataset = dataset
+  )
   if (!is.null(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {

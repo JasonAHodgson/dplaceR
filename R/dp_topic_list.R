@@ -9,6 +9,10 @@
 #'   `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Passed straight to
 #'   [dp_topics()] -- see there for what it means to filter topics by type.
 #'
+#' @param dataset Optional; restrict to variables contributed by these
+#'   source dataset(s), e.g. `"ea"` -- passed straight to [dp_topics()];
+#'   see [dp_datasets()] for the datasets available.
+#'
 #' @return A sorted character vector of every distinct topic (see
 #'   [dp_topics()] for how topics are derived, including its note on
 #'   near-duplicate spellings that aren't merged here either).
@@ -18,6 +22,6 @@
 #' dp_topic_list(type = "Continuous")
 #'
 #' @export
-dp_topic_list <- function(type = NULL) {
-  sort(unique(dp_topics(type = type)$topic))
+dp_topic_list <- function(type = NULL, dataset = NULL) {
+  sort(unique(dp_topics(type = type, dataset = dataset)$topic))
 }

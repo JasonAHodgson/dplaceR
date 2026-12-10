@@ -69,13 +69,17 @@
 #'   [dp_societies()]). Also accepts a data frame/tibble with a `soc_id`
 #'   column, from which the column is used automatically. Unknown IDs are
 #'   dropped with a warning.
-#' @param var_id,category,type,search Optional variable-selection criteria:
+#' @param var_id,category,type,search,dataset Optional variable-selection criteria:
 #'   `var_id` names variable ID(s) explicitly (also accepting a data
 #'   frame/tibble with a `var_id` column), while `category`, `type`,
-#'   and `search` select a subset by searching -- all four are passed
+#'   `search`, and `dataset` select a subset by searching -- all five are passed
 #'   straight to [dp_variables()] and combined with AND, like there
 #'   (including [`contains()`][partial_matching] support for `category`). At least one must be
-#'   supplied. `var_id` values not found (or not matched by the other
+#'   supplied. `dataset` restricts to
+#'   variables from the given source dataset(s), e.g. `"ea"` -- see
+#'   [dp_datasets()]; since a society is only coded for its own dataset's
+#'   variables, combining it with `category` avoids selecting hundreds of
+#'   variables that are empty for your societies. `var_id` values not found (or not matched by the other
 #'   criteria) are dropped with a warning.
 #' @param missing One of `"pairwise"` (default), `"complete"`, or `"match"`
 #'   -- see Details.
@@ -99,13 +103,14 @@
 #'
 #' @export
 get_pairwise_cult_distance <- function(soc_id, var_id = NULL, category = NULL,
-                                        type = NULL, search = NULL,
+                                        type = NULL, search = NULL, dataset = NULL,
                                         missing = c("pairwise", "complete", "match"),
                                         metric = c("proportion", "both", "sum"),
                                         type_aware = FALSE) {
   # Must come first: resolves a selection helper (e.g. contains()) before
   # anything else touches `category` -- see .gs_resolve().
   category <- .gs_resolve(category, dplace_variables$category, "category")
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   missing <- match.arg(missing)
   metric <- match.arg(metric)
@@ -121,12 +126,13 @@ get_pairwise_cult_distance <- function(soc_id, var_id = NULL, category = NULL,
   if (!is.null(var_id) && length(var_id) < 1) {
     stop(
       "`var_id` must contain at least one variable ID (or be omitted to ",
-      "select via `category`/`type`/`search` instead).", call. = FALSE
+      "select via `category`/`type`/`search`/`dataset` instead).", call. = FALSE
     )
   }
-  if (is.null(var_id) && is.null(category) && is.null(type) && is.null(search)) {
+  if (is.null(var_id) && is.null(category) && is.null(type) && is.null(search) &&
+        is.null(dataset)) {
     stop(
-      "Supply at least one of `var_id`, `category`, `type`, or `search` to ",
+      "Supply at least one of `var_id`, `category`, `type`, `search`, or `dataset` to ",
       "select which variables to include -- see dp_variables() or ",
       "dp_search_variables() to browse what's available first.", call. = FALSE
     )
@@ -148,7 +154,10 @@ get_pairwise_cult_distance <- function(soc_id, var_id = NULL, category = NULL,
     stop("Fewer than two valid society IDs were found.", call. = FALSE)
   }
 
-  vars <- dp_variables(var_id = var_id, category = category, type = type, search = search)
+  vars <- dp_variables(
+    var_id = var_id, category = category, type = type, search = search,
+    dataset = dataset
+  )
   if (!is.null(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {

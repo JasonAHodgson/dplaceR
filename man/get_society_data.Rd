@@ -10,6 +10,7 @@ get_society_data(
   category = NULL,
   type = NULL,
   search = NULL,
+  dataset = NULL,
   format = c("long", "wide"),
   society_info = TRUE
 )
@@ -20,11 +21,15 @@ get_society_data(
 column, from which the column is used automatically. Defaults to every
 society with coded cultural data (`type = "society"`).}
 
-\item{var_id, category, type, search}{Optional variable-selection criteria,
+\item{var_id, category, type, search, dataset}{Optional variable-selection criteria,
 passed straight to [dp_variables()] and combined with AND -- see its
 documentation for what each means (including [`contains()`][partial_matching] support for
 `category`, and a data frame/tibble with a `var_id` column for
-`var_id`). At least one must be supplied.}
+`var_id`). `dataset` restricts to
+variables from the given source dataset(s), e.g. `"ea"` -- see
+[dp_datasets()]; since a society is only coded for its own dataset's
+variables, combining it with `category` avoids selecting hundreds of
+variables that are empty for your societies. At least one must be supplied.}
 
 \item{format}{One of `"long"` (default) or `"wide"` -- see Details.}
 
@@ -71,6 +76,7 @@ what's available first.
 get_society_data(soc_id = c("B72", "B73"), var_id = c("B001", "B004"))
 get_society_data(category = contains("Subsistence"), format = "wide")
 get_society_data(search = "descent", type = "Categorical")
+get_society_data(dp_societies(dataset = "ea"), dataset = "ea", category = contains("Marriage"))
 }
 
 }

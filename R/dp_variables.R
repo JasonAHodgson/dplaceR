@@ -18,6 +18,15 @@
 #' @param search Optional keyword. If given, only variables whose `name` or
 #'   `description` contains this string (case-insensitive) are returned.
 #'
+#' @param dataset Optional; restrict to variables contributed by these
+#'   source dataset(s) -- a short dataset name such as `"ea"` or `"sccs"`
+#'   (case-insensitive), a full contribution ID such as
+#'   `"dplace-dataset-ea"`, or a selection helper such as
+#'   [`contains()`][partial_matching] (matched against the short names).
+#'   See [dp_datasets()] for the datasets available and what each one is.
+#'   Because a society is only ever coded for its own dataset's variables
+#'   (plus the environmental datasets'), this is usually the first filter
+#'   to reach for. An unrecognised name is an error listing the valid ones.
 #' @return A tibble of variables (see [dplace_variables] for column
 #'   definitions).
 #'
@@ -25,10 +34,13 @@
 #' dp_variables(category = "Subsistence")
 #' dp_variables(category = contains("Subsistence"))
 #' dp_variables(search = "descent")
+#' dp_variables(dataset = "ea")
+#' dp_variables(dataset = c("ea", "ecoclimate"), type = "Continuous")
 #'
 #' @export
 dp_variables <- function(var_id = NULL, category = NULL, type = NULL,
-                          search = NULL) {
+                          search = NULL, dataset = NULL) {
+  dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   category <- .gs_resolve(category, dplace_variables$category, "category")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
@@ -50,6 +62,9 @@ dp_variables <- function(var_id = NULL, category = NULL, type = NULL,
   }
   if (!is.null(type)) {
     out <- out[!is.na(out$type) & out$type %in% type, , drop = FALSE]
+  }
+  if (!is.null(dataset)) {
+    out <- out[out$contribution_id %in% dataset, , drop = FALSE]
   }
   if (!is.null(search)) {
     hit <- grepl(search, out$name, ignore.case = TRUE) |

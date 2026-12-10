@@ -4,7 +4,13 @@
 \alias{dp_variables}
 \title{Browse or filter D-PLACE cultural variables}
 \usage{
-dp_variables(var_id = NULL, category = NULL, type = NULL, search = NULL)
+dp_variables(
+  var_id = NULL,
+  category = NULL,
+  type = NULL,
+  search = NULL,
+  dataset = NULL
+)
 }
 \arguments{
 \item{var_id}{Optional character vector of variable IDs to filter to.
@@ -27,6 +33,16 @@ string that mentions the term.}
 
 \item{search}{Optional keyword. If given, only variables whose `name` or
 `description` contains this string (case-insensitive) are returned.}
+
+\item{dataset}{Optional; restrict to variables contributed by these
+source dataset(s) -- a short dataset name such as `"ea"` or `"sccs"`
+(case-insensitive), a full contribution ID such as
+`"dplace-dataset-ea"`, or a selection helper such as
+[`contains()`][partial_matching] (matched against the short names).
+See [dp_datasets()] for the datasets available and what each one is.
+Because a society is only ever coded for its own dataset's variables
+(plus the environmental datasets'), this is usually the first filter
+to reach for. An unrecognised name is an error listing the valid ones.}
 }
 \value{
 A tibble of variables (see [dplace_variables] for column
@@ -39,5 +55,7 @@ Browse or filter D-PLACE cultural variables
 dp_variables(category = "Subsistence")
 dp_variables(category = contains("Subsistence"))
 dp_variables(search = "descent")
+dp_variables(dataset = "ea")
+dp_variables(dataset = c("ea", "ecoclimate"), type = "Continuous")
 
 }

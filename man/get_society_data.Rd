@@ -22,7 +22,7 @@ society with coded cultural data (`type = "society"`).}
 
 \item{var_id, category, type, search}{Optional variable-selection criteria,
 passed straight to [dp_variables()] and combined with AND -- see its
-documentation for what each means (including [contains()] support for
+documentation for what each means (including [`contains()`][partial_matching] support for
 `category`, and a data frame/tibble with a `var_id` column for
 `var_id`). At least one must be supplied.}
 

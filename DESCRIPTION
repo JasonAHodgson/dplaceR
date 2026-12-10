@@ -30,7 +30,8 @@ Depends:
 Imports:
     methods,
     stats,
-    tibble
+    tibble,
+    tidyselect
 Suggests:
     ape,
     dplyr,

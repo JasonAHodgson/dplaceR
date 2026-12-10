@@ -14,7 +14,7 @@ the column is used automatically.}
 
 \item{category}{Optional character vector of categories to filter to
 (matched exactly; see `unique(dplace_variables$category)` for valid
-values), or [contains()] for a partial/regex match. Many `category`
+values), or [`contains()`][partial_matching] for a partial match. Many `category`
 values are several topics joined with `", "` (e.g.
 `"Economy, Property, Subsistence"`), so an exact match like
 `category = "Subsistence"` misses those -- use
@@ -23,7 +23,7 @@ string that mentions the term.}
 
 \item{type}{Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
-[contains()].}
+[`contains()`][partial_matching].}
 
 \item{search}{Optional keyword. If given, only variables whose `name` or
 `description` contains this string (case-insensitive) are returned.}

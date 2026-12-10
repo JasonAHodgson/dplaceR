@@ -17,6 +17,7 @@ export(dp_trees)
 export(dp_values)
 export(dp_variable_data)
 export(dp_variables)
+export(ends_with)
 export(get_cult_distance)
 export(get_cultural_FST)
 export(get_geo_distance)
@@ -32,7 +33,15 @@ export(get_society_country)
 export(get_society_data)
 export(get_society_meta)
 export(get_variable_coverage)
+export(matches)
 export(plot_distance_tree)
 export(plot_society_time)
 export(plot_variable_map)
 export(plot_variable_time)
+export(starts_with)
+importFrom(tidyselect,
+  contains,
+  ends_with,
+  matches,
+  starts_with
+)

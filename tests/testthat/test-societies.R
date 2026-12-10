@@ -43,7 +43,7 @@ test_that("dp_societies supports contains() on region/soc_id/glottocode", {
   expect_true(nrow(out) > 0)
   expect_true(all(grepl("Africa", out$region)))
 
-  out2 <- dp_societies(soc_id = contains("^CARNEIRO4_00"))
+  out2 <- dp_societies(soc_id = starts_with("CARNEIRO4_00"))
   expect_true(nrow(out2) > 0)
   expect_true(all(grepl("^CARNEIRO4_00", out2$soc_id)))
 })
@@ -57,7 +57,7 @@ test_that("dp_societies filters by xd_id (with contains() support)", {
   out <- dp_societies(xd_id = "xd1")
   expect_setequal(out$soc_id, c("B72", "Aa1", "SCCS2"))
 
-  out2 <- dp_societies(xd_id = contains("^xd1$"))
+  out2 <- dp_societies(xd_id = matches("^xd1$"))
   expect_setequal(out2$soc_id, c("B72", "Aa1", "SCCS2"))
 
   expect_equal(nrow(dp_societies(xd_id = "not-a-real-xd-id")), 0)

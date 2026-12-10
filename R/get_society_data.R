@@ -36,7 +36,7 @@
 #'   society with coded cultural data (`type = "society"`).
 #' @param var_id,category,type,search Optional variable-selection criteria,
 #'   passed straight to [dp_variables()] and combined with AND -- see its
-#'   documentation for what each means (including [contains()] support for
+#'   documentation for what each means (including [`contains()`][partial_matching] support for
 #'   `category`, and a data frame/tibble with a `var_id` column for
 #'   `var_id`). At least one must be supplied.
 #' @param format One of `"long"` (default) or `"wide"` -- see Details.
@@ -58,6 +58,10 @@ get_society_data <- function(soc_id = NULL, var_id = NULL, category = NULL,
                               type = NULL, search = NULL,
                               format = c("long", "wide"),
                               society_info = TRUE) {
+  # Must come first: resolves a selection helper (e.g. contains()) before
+  # anything else touches `category` -- see .gs_resolve().
+  category <- .gs_resolve(category, dplace_variables$category, "category")
+  .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   format <- match.arg(format)
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")

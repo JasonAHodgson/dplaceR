@@ -12,7 +12,7 @@ variable names and descriptions.}
 
 \item{type}{Optional character vector restricting to variable type(s):
 `"Categorical"`, `"Ordinal"`, and/or `"Continuous"`. Does not support
-[contains()]. Passed straight to [dp_variables()].}
+[`contains()`][partial_matching]. Passed straight to [dp_variables()].}
 }
 \value{
 A tibble of matching variables (see [dplace_variables] for column

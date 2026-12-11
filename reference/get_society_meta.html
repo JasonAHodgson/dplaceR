@@ -66,7 +66,10 @@ without having to look them up separately.</p>
 <span>  type <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  main_focal_year <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  language_level_glottocodes <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  contribution_id <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span>  contribution_id <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  xd_id <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  lang_family <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  lang_family_id <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -85,9 +88,13 @@ in `data` to look up. If omitted, any of `soc_id`, `soc_id_1`, and
 `soc_id_2` present in `data` are used automatically.</p></dd>
 
 
-<dt id="arg-name-latitude-longitude-glottocode-iso-code-region-type-main-focal-year-language-level-glottocodes-contribution-id">name, latitude, longitude, glottocode, iso_code, region, type, main_focal_year, language_level_glottocodes, contribution_id<a class="anchor" aria-label="anchor" href="#arg-name-latitude-longitude-glottocode-iso-code-region-type-main-focal-year-language-level-glottocodes-contribution-id"></a></dt>
+<dt id="arg-name-latitude-longitude-glottocode-iso-code-region-type-main-focal-year-language-level-glottocodes-contribution-id-xd-id-lang-family-lang-family-id">name, latitude, longitude, glottocode, iso_code, region, type, main_focal_year, language_level_glottocodes, contribution_id, xd_id, lang_family, lang_family_id<a class="anchor" aria-label="anchor" href="#arg-name-latitude-longitude-glottocode-iso-code-region-type-main-focal-year-language-level-glottocodes-contribution-id-xd-id-lang-family-lang-family-id"></a></dt>
 <dd><p>Logical; append this column of [dplace_societies]? Default `FALSE` for
-all.</p></dd>
+all. `lang_family` is the name of the society's top-level Glottolog
+language family and `lang_family_id` its Glottocode (see
+[dp_lang_family_table()]); `xd_id` is the cross-dataset ID shared by
+records of the same real-world group in different datasets (see
+[get_related_societies()]), `NA` for a society with none.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -124,6 +131,10 @@ overwrite one already in `data` also warns.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">pw</span> <span class="op">&lt;-</span> <span class="fu"><a href="get_pairwise_geo_distance.html">get_pairwise_geo_distance</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"B72"</span>, <span class="st">"B73"</span>, <span class="st">"B79"</span><span class="op">)</span>, method <span class="op">=</span> <span class="st">"great_circle"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">get_society_meta</span><span class="op">(</span><span class="va">pw</span>, name <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># is each pair of societies in the same language family?</span></span></span>
+<span class="r-in"><span><span class="va">pw</span> <span class="op">&lt;-</span> <span class="fu">get_society_meta</span><span class="op">(</span><span class="va">pw</span>, lang_family <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">pw</span><span class="op">$</span><span class="va">same_family</span> <span class="op">&lt;-</span> <span class="va">pw</span><span class="op">$</span><span class="va">lang_family_1</span> <span class="op">==</span> <span class="va">pw</span><span class="op">$</span><span class="va">lang_family_2</span></span></span>
 <span class="r-in"><span><span class="op">}</span> <span class="co"># }</span></span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>

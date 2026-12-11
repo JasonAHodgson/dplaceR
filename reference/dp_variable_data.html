@@ -45,7 +45,7 @@ to human-readable code labels.</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_variable_data</span><span class="op">(</span><span class="va">var_id</span>, society_info <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">dp_variable_data</span><span class="op">(</span><span class="va">var_id</span>, society_info <span class="op">=</span> <span class="cn">TRUE</span>, missing_as_na <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -63,33 +63,49 @@ automatically.</p></dd>
 `latitude`, `longitude`, `glottocode`, and `region` from
 [dplace_societies].</p></dd>
 
+
+<dt id="arg-missing-as-na">missing_as_na<a class="anchor" aria-label="anchor" href="#arg-missing-as-na"></a></dt>
+<dd><p>Logical; if `TRUE` (the default), an observation
+recorded with D-PLACE's dedicated missing-data code is returned as
+missing: its `value`, `code_id`, `code_label` and `code_ord` become `NA` (the row
+itself is kept, with its `year` and `source`). If `FALSE`, the code is
+returned exactly as D-PLACE recorded it. See [missing_data] for the
+rule dplaceR follows throughout.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A tibble with one row per society/variable value, including:
-  `soc_id`, `var_id`, `value` (raw), `code_id`, `code_label` (`NA` for
-  continuous variables), `year`, `source`, and (if `society_info = TRUE`)
-  `society_name`, `latitude`, `longitude`, `glottocode`, `region`.</p>
+  `soc_id`, `var_id`, `value` (raw), `code_id`, `code_label`, `code_ord`,
+  `year`, `source`, and (if `society_info = TRUE`) `society_name`,
+  `latitude`, `longitude`, `glottocode`, `region`. `code_label` is the
+  human-readable label of the code and `code_ord` its position among the
+  variable's codes (see [dp_codes()]) – for an ordinal variable, the
+  rank of the state on its scale, so `code_ord` is what to sort or
+  compare by. All three `code_*` columns are `NA` for continuous
+  variables. (For ordinal variables as ordered factors, one column per
+  variable, see [get_society_data()] with `format = "wide"`.)</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">dp_variable_data</span><span class="op">(</span><span class="st">"B035"</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 339 × 12</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    soc_id var_id value     code_id code_label  year source society_name latitude</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>      <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> B1     B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>970 avadh… Punan            3   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> B53    B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>900 bird1… Alacaluf       -<span style="color: #BB0000;">49.6</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> B69    B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>910 bleek… Hadza           -<span style="color: #BB0000;">3.82</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> B14    B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>924 goodm… Agta (Cagay…    17.8 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> B44    B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>968 stear… Yuqui          -<span style="color: #BB0000;">16.5</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> B99    B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>900 stann… Mulluk         -<span style="color: #BB0000;">13.6</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> B193   B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>800 bolto… Karankawa       28.4 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> B105   B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>900 birds… Mamu           -<span style="color: #BB0000;">17.6</span> </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> B183   B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>860 giffo… Atsugewi        40.8 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> B49    B035   Endogamo… B035-4  Endogamou…  <span style="text-decoration: underline;">1</span>954 kozak… Héta           -<span style="color: #BB0000;">23.5</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 339 × 13</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    soc_id var_id value     code_id code_label code_ord  year source society_name</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>  <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 1</span> B1     B035   Endogamo… B035-4  Endogamou…        4  <span style="text-decoration: underline;">1</span>970 avadh… Punan       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 2</span> B10    B035   Endogamo… B035-5  Endogamou…        5  <span style="text-decoration: underline;">1</span>900 baile… Vedda       </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 3</span> B100   B035   Endogamo… B035-5  Endogamou…        5    <span style="color: #BB0000;">NA</span> blund… Worrorra    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 4</span> B101   B035   Agamous   B035-3  Agamous           3  <span style="text-decoration: underline;">1</span>934 kaber… Kija        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 5</span> B102   B035   Agamous   B035-3  Agamous           3  <span style="text-decoration: underline;">1</span>909 memmo… Lardil      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 6</span> B103   B035   Agamous   B035-3  Agamous           3  <span style="text-decoration: underline;">1</span>928 tinda… Kaiadilt    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 7</span> B104   B035   Agamous   B035-3  Agamous           3    <span style="color: #BB0000;">NA</span> <span style="color: #BB0000;">NA</span>     Karajarri   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 8</span> B105   B035   Endogamo… B035-4  Endogamou…        4  <span style="text-decoration: underline;">1</span>900 birds… Mamu        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;"> 9</span> B106   B035   Agamous   B035-3  Agamous           3  <span style="text-decoration: underline;">1</span>910 cleme… Kariyarra   </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">10</span> B107   B035   Agamous   B035-3  Agamous           3  <span style="text-decoration: underline;">1</span>870 brays… Warunggu    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 329 more rows</span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 3 more variables: longitude &lt;dbl&gt;, glottocode &lt;chr&gt;, region &lt;chr&gt;</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># ℹ 4 more variables: latitude &lt;dbl&gt;, longitude &lt;dbl&gt;, glottocode &lt;chr&gt;,</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;">#   region &lt;chr&gt;</span></span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>

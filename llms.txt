@@ -253,8 +253,11 @@ for a society, and the topics/categories they belong to.
 Retrieve the coded values linking societies to variables, and assemble
 them into long- or wide-format tables ready for analysis.
 
+- [`missing_data`](https://jasonahodgson.github.io/dplaceR/reference/missing_data.md)
+  [`missing-data`](https://jasonahodgson.github.io/dplaceR/reference/missing_data.md)
+  : How dplaceR handles D-PLACE's missing-data code
 - [`dp_values()`](https://jasonahodgson.github.io/dplaceR/reference/dp_values.md)
-  : Look up raw coded values
+  : Look up coded values
 - [`dp_variable_data()`](https://jasonahodgson.github.io/dplaceR/reference/dp_variable_data.md)
   : Build an analysis-ready table for one or more variables
 - [`get_society_data()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_data.md)

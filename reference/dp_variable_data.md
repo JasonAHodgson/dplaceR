@@ -7,7 +7,7 @@ to human-readable code labels.
 ## Usage
 
 ``` r
-dp_variable_data(var_id, society_info = TRUE)
+dp_variable_data(var_id, society_info = TRUE, missing_as_na = TRUE)
 ```
 
 ## Arguments
@@ -23,31 +23,47 @@ dp_variable_data(var_id, society_info = TRUE)
   \`longitude\`, \`glottocode\`, and \`region\` from
   \[dplace_societies\].
 
+- missing_as_na:
+
+  Logical; if \`TRUE\` (the default), an observation recorded with
+  D-PLACE's dedicated missing-data code is returned as missing: its
+  \`value\`, \`code_id\`, \`code_label\` and \`code_ord\` become \`NA\`
+  (the row itself is kept, with its \`year\` and \`source\`). If
+  \`FALSE\`, the code is returned exactly as D-PLACE recorded it. See
+  \[missing_data\] for the rule dplaceR follows throughout.
+
 ## Value
 
 A tibble with one row per society/variable value, including: \`soc_id\`,
-\`var_id\`, \`value\` (raw), \`code_id\`, \`code_label\` (\`NA\` for
-continuous variables), \`year\`, \`source\`, and (if \`society_info =
-TRUE\`) \`society_name\`, \`latitude\`, \`longitude\`, \`glottocode\`,
-\`region\`.
+\`var_id\`, \`value\` (raw), \`code_id\`, \`code_label\`, \`code_ord\`,
+\`year\`, \`source\`, and (if \`society_info = TRUE\`) \`society_name\`,
+\`latitude\`, \`longitude\`, \`glottocode\`, \`region\`. \`code_label\`
+is the human-readable label of the code and \`code_ord\` its position
+among the variable's codes (see \[dp_codes()\]) – for an ordinal
+variable, the rank of the state on its scale, so \`code_ord\` is what to
+sort or compare by. All three \`code\_\*\` columns are \`NA\` for
+continuous variables. (For ordinal variables as ordered factors, one
+column per variable, see \[get_society_data()\] with \`format =
+"wide"\`.)
 
 ## Examples
 
 ``` r
 dp_variable_data("B035")
-#> # A tibble: 339 × 12
-#>    soc_id var_id value     code_id code_label  year source society_name latitude
-#>    <chr>  <chr>  <chr>     <chr>   <chr>      <int> <chr>  <chr>           <dbl>
-#>  1 B1     B035   Endogamo… B035-4  Endogamou…  1970 avadh… Punan            3   
-#>  2 B53    B035   Endogamo… B035-4  Endogamou…  1900 bird1… Alacaluf       -49.6 
-#>  3 B69    B035   Endogamo… B035-4  Endogamou…  1910 bleek… Hadza           -3.82
-#>  4 B14    B035   Endogamo… B035-4  Endogamou…  1924 goodm… Agta (Cagay…    17.8 
-#>  5 B44    B035   Endogamo… B035-4  Endogamou…  1968 stear… Yuqui          -16.5 
-#>  6 B99    B035   Endogamo… B035-4  Endogamou…  1900 stann… Mulluk         -13.6 
-#>  7 B193   B035   Endogamo… B035-4  Endogamou…  1800 bolto… Karankawa       28.4 
-#>  8 B105   B035   Endogamo… B035-4  Endogamou…  1900 birds… Mamu           -17.6 
-#>  9 B183   B035   Endogamo… B035-4  Endogamou…  1860 giffo… Atsugewi        40.8 
-#> 10 B49    B035   Endogamo… B035-4  Endogamou…  1954 kozak… Héta           -23.5 
+#> # A tibble: 339 × 13
+#>    soc_id var_id value     code_id code_label code_ord  year source society_name
+#>    <chr>  <chr>  <chr>     <chr>   <chr>         <int> <int> <chr>  <chr>       
+#>  1 B1     B035   Endogamo… B035-4  Endogamou…        4  1970 avadh… Punan       
+#>  2 B10    B035   Endogamo… B035-5  Endogamou…        5  1900 baile… Vedda       
+#>  3 B100   B035   Endogamo… B035-5  Endogamou…        5    NA blund… Worrorra    
+#>  4 B101   B035   Agamous   B035-3  Agamous           3  1934 kaber… Kija        
+#>  5 B102   B035   Agamous   B035-3  Agamous           3  1909 memmo… Lardil      
+#>  6 B103   B035   Agamous   B035-3  Agamous           3  1928 tinda… Kaiadilt    
+#>  7 B104   B035   Agamous   B035-3  Agamous           3    NA NA     Karajarri   
+#>  8 B105   B035   Endogamo… B035-4  Endogamou…        4  1900 birds… Mamu        
+#>  9 B106   B035   Agamous   B035-3  Agamous           3  1910 cleme… Kariyarra   
+#> 10 B107   B035   Agamous   B035-3  Agamous           3  1870 brays… Warunggu    
 #> # ℹ 329 more rows
-#> # ℹ 3 more variables: longitude <dbl>, glottocode <chr>, region <chr>
+#> # ℹ 4 more variables: latitude <dbl>, longitude <dbl>, glottocode <chr>,
+#> #   region <chr>
 ```

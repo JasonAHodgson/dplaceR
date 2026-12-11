@@ -656,3 +656,72 @@
   the range of its societies’ focal years, and its description, citation
   and DOI. `dp_datasets("ea")` (or any other form `dataset` accepts)
   returns just the row(s) asked for.
+- Breaking change: D-PLACE’s missing-data code is now treated as missing
+  (`NA`) consistently, everywhere. Every categorical and ordinal
+  variable has a dedicated “no data” code (`code_id` ending `-NA`), used
+  for roughly a quarter of all recorded categorical observations and 40%
+  of ordinal ones. The functions that compute something (coverage,
+  distances, Fst, plots) already excluded it, but the functions that
+  return values –
+  [`dp_values()`](https://jasonahodgson.github.io/dplaceR/reference/dp_values.md),
+  [`dp_variable_data()`](https://jasonahodgson.github.io/dplaceR/reference/dp_variable_data.md),
+  [`get_society_data()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_data.md)
+  – returned it as if it were an ordinary state, so every table needed
+  cleaning by hand before use, and a table could disagree with
+  [`get_variable_coverage()`](https://jasonahodgson.github.io/dplaceR/reference/get_variable_coverage.md)
+  about how much data there was. The rule, now documented in one place
+  at
+  [`?missing_data`](https://jasonahodgson.github.io/dplaceR/reference/missing_data.md):
+  - [`dp_values()`](https://jasonahodgson.github.io/dplaceR/reference/dp_values.md),
+    [`dp_variable_data()`](https://jasonahodgson.github.io/dplaceR/reference/dp_variable_data.md)
+    and
+    [`get_society_data()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_data.md)
+    gain `missing_as_na = TRUE`. An observation recorded with the
+    missing-data code keeps its row but has `NA` for `value`, `code_id`,
+    `code_label` and `code_ord`; in
+    [`get_society_data()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_data.md)’s
+    wide format the cell is `NA`. Pass `missing_as_na = FALSE` for
+    D-PLACE’s codes exactly as recorded (the previous behaviour).
+  - The code is identified by its `code_id`, not its label. Most are
+    labelled `"Missing data"`, but some are `"missing data"` and a few
+    say something else (`"Missing for at least 1 activity"`,
+    `"No sex ratio calculated"`), so cleaning by comparing labels to
+    `"Missing data"` missed some.
+  - [`dp_codes()`](https://jasonahodgson.github.io/dplaceR/reference/dp_codes.md)
+    still lists the code, and gains a logical `is_missing` column
+    flagging it.
+  - In the wide format, missing-data observations are now set aside
+    before duplicate observations are collapsed to the most recent, so
+    one can never displace a genuine observation.
+  - The computing functions behave exactly as before; internally they
+    all now share one definition of the missing-data code
+    (`R/utils-missing.R`). Codes that merely mention incomplete
+    information (e.g. the Standard Cross-Cultural Sample’s
+    `"Men, no data on women"`) are substantive states and are
+    deliberately left alone.
+- Breaking change: ordinal variables are now returned in a form that
+  keeps their order.
+  - In `get_society_data(format = "wide")`, an ordinal variable’s column
+    is an ordered factor (previously character, which sorted
+    alphabetically – `"16-25%"` before `"6-15%"`). Its levels are all of
+    the states in D-PLACE’s codebook for the variable, from lowest to
+    highest, so the scale is the same whichever societies are selected,
+    and the missing-data code is never a level. `ordinal = "character"`
+    restores plain text labels.
+    [`?get_society_data`](https://jasonahodgson.github.io/dplaceR/reference/get_society_data.md)
+    has a short section on modelling with ordered factors
+    ([`as.integer()`](https://rdrr.io/r/base/integer.html) for ranks;
+    polynomial contrasts in [`lm()`](https://rdrr.io/r/stats/lm.html)).
+  - Long-format tables –
+    [`get_society_data()`](https://jasonahodgson.github.io/dplaceR/reference/get_society_data.md)
+    (the default format) and
+    [`dp_variable_data()`](https://jasonahodgson.github.io/dplaceR/reference/dp_variable_data.md)
+    – gain a `code_ord` column, the state’s position on its variable’s
+    scale, since a single column holding several variables’ states can’t
+    be a factor.
+  - Two variables D-PLACE types as ordinal (`SCCS1756`, `SCCS1862`) have
+    no coded states at all, only uncoded numbers; they are returned as
+    numeric columns in the wide format, where they were previously all
+    `NA`. (Eight more have a single coded state, and so a one-level
+    factor: D-PLACE’s codebook lists only the states it actually uses.)
+    Categorical columns are unchanged (character).

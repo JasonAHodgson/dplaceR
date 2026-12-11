@@ -39,6 +39,10 @@
 #'   source dataset(s), e.g. `"ea"` (see [dp_variables()] for the accepted
 #'   forms, and [dp_datasets()] for the datasets available). Like `type`,
 #'   applied before splitting `category` into topics.
+#' @section Filters that match nothing:
+#' As in [dp_variables()], a filter value that matches nothing raises a
+#' warning (class `"dplaceR_no_match"`) and the result has zero rows.
+#'
 #' @return A tibble with one row per variable/topic pair: `var_id`,
 #'   `var_name`, `topic`. A variable with no recorded `category` (currently
 #'   one, in the bundled snapshot) doesn't appear.
@@ -52,9 +56,12 @@
 #'
 #' @export
 dp_topics <- function(var_id = NULL, topic = NULL, type = NULL, dataset = NULL) {
+  n_no_match <- .dp_no_match_count()
   dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts a fixed vocabulary of variable types")
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
+  .dp_warn_unmatched(var_id, dplace_variables$var_id, "var_id", helpers = FALSE)
+  .dp_warn_vocab(type, c("Categorical", "Ordinal", "Continuous"), "type")
 
   vars <- dplace_variables[!is.na(dplace_variables$category), c("var_id", "name", "category", "type", "contribution_id")]
   if (!is.null(dataset)) {
@@ -82,5 +89,9 @@ dp_topics <- function(var_id = NULL, topic = NULL, type = NULL, dataset = NULL) 
     out <- out[.gs_match_column(out$topic, topic, "topic"), , drop = FALSE]
   }
 
+  .dp_warn_if_empty(out, n_no_match, "variable topics", c(
+    var_id = !is.null(var_id), topic = !is.null(topic), type = !is.null(type),
+    dataset = !is.null(dataset)
+  ))
   tibble::as_tibble(out)
 }

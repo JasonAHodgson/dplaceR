@@ -133,10 +133,10 @@ get_society_data <- function(soc_id = NULL, var_id = NULL, category = NULL,
     )
   }
 
-  vars <- dp_variables(
+  vars <- .dp_quiet(dp_variables(
     var_id = var_id, category = category, type = type, search = search,
     dataset = dataset
-  )
+  ))
   if (is.character(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {
@@ -150,7 +150,7 @@ get_society_data <- function(soc_id = NULL, var_id = NULL, category = NULL,
     stop("No variables matched the given criteria.", call. = FALSE)
   }
 
-  soc <- dp_societies(soc_id = soc_id)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id))
   if (is.character(soc_id)) {
     missing_soc <- setdiff(soc_id, soc$soc_id)
     if (length(missing_soc) > 0) {

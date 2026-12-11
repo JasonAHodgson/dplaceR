@@ -126,7 +126,7 @@ get_pairwise_geo_distance <- function(soc_id, method, graph = "worldgraph.10k") 
     stop("`soc_id` contains duplicate values.", call. = FALSE)
   }
 
-  soc <- dp_societies(soc_id = soc_id, type = NULL)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id, type = NULL))
 
   missing_ids <- setdiff(soc_id, soc$soc_id)
   if (length(missing_ids) > 0) {

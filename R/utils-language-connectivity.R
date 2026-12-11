@@ -99,7 +99,7 @@
     )
   }
 
-  soc <- dp_societies(soc_id = point, type = NULL)
+  soc <- .dp_quiet(dp_societies(soc_id = point, type = NULL))
   if (nrow(soc) == 1) {
     tip <- .lang_dist_resolve_tips(soc, tip_index)
     if (is.na(tip)) {

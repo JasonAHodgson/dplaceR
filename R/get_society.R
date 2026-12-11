@@ -90,6 +90,17 @@
 #'   This is the convenient form of `contribution_id` (which takes only
 #'   full contribution IDs, and matches nothing silently if misspelt); if
 #'   both are given, a society must satisfy both.
+#' @section Filters that match nothing:
+#' A filter value that matches nothing is almost always a mistake, so it
+#' raises a warning saying which argument and value, with a suggestion
+#' where there is an obvious one (a different letter case, a partial match
+#' with [`contains()`][partial_matching], or a near miss) -- and the result
+#' has zero rows. The same happens when each filter matches something but no
+#' row satisfies them all. The warnings have class `"dplaceR_no_match"`, so
+#' where an empty result is expected they can be silenced on their own:
+#' `withCallingHandlers(..., dplaceR_no_match = function(w)
+#' invokeRestart("muffleWarning"))`, or with `suppressWarnings()`.
+#'
 #' @return A tibble of matching societies (see [dplace_societies] for
 #'   column definitions), plus a `country` column if `country` was
 #'   supplied.
@@ -113,6 +124,7 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
                          main_focal_year = NULL, language_level_glottocodes = NULL,
                          contribution_id = NULL, xd_id = NULL, lang_family = NULL,
                          lang_family_id = NULL, dataset = NULL) {
+  n_no_match <- .dp_no_match_count()
   dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts \"society\"/\"languoid\"")
   .gs_reject_helper(name, "name", "it's already a partial, case-insensitive match by default")
@@ -129,6 +141,7 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
   xd_id <- .gs_resolve(xd_id, dplace_societies$xd_id, "xd_id")
   lang_family <- .gs_resolve(lang_family, dplace_societies$lang_family, "lang_family")
   lang_family_id <- .gs_resolve(lang_family_id, dplace_societies$lang_family_id, "lang_family_id")
+  .dp_warn_vocab(type, c("society", "languoid"), "type")
 
   out <- dplace_societies
 
@@ -169,7 +182,12 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
     out <- out[.gs_match_column(out$lang_family_id, lang_family_id, "lang_family_id"), , drop = FALSE]
   }
   if (!is.null(name)) {
-    out <- out[!is.na(out$name) & grepl(name, out$name, ignore.case = TRUE), , drop = FALSE]
+    hit <- !is.na(out$name) & grepl(name, out$name, ignore.case = TRUE)
+    if (nrow(out) > 0 && !any(hit) &&
+          !any(grepl(name, dplace_societies$name, ignore.case = TRUE), na.rm = TRUE)) {
+      .dp_warn_no_match("`name`: no society's name matches \"", name, "\" (a case-insensitive regular expression).")
+    }
+    out <- out[hit, , drop = FALSE]
   }
   if (!is.null(latitude)) {
     out <- out[.gs_numeric_match(out$latitude, latitude, "latitude"), , drop = FALSE]
@@ -194,10 +212,26 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
       resolved <- get_society_country(out$soc_id)
       out$country <- resolved$country[match(out$soc_id, resolved$soc_id)]
       keep <- !is.na(out$country) & tolower(out$country) %in% tolower(country)
+      if (!any(keep)) {
+        .dp_warn_unmatched(
+          tolower(country), unique(tolower(resolved$country[!is.na(resolved$country)])),
+          "country", helpers = FALSE
+        )
+      }
       out <- out[keep, , drop = FALSE]
     }
   }
 
+  .dp_warn_if_empty(out, n_no_match, "societies", c(
+    soc_id = !is.null(soc_id), name = !is.null(name), glottocode = !is.null(glottocode),
+    iso_code = !is.null(iso_code), region = !is.null(region), type = !is.null(type) && !identical(type, "society"),
+    country = !is.null(country), latitude = !is.null(latitude),
+    longitude = !is.null(longitude), main_focal_year = !is.null(main_focal_year),
+    language_level_glottocodes = !is.null(language_level_glottocodes),
+    contribution_id = !is.null(contribution_id), xd_id = !is.null(xd_id),
+    lang_family = !is.null(lang_family), lang_family_id = !is.null(lang_family_id),
+    dataset = !is.null(dataset)
+  ))
   tibble::as_tibble(out)
 }
 

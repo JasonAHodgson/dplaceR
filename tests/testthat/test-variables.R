@@ -14,7 +14,7 @@ test_that("dp_variables category supports contains() for compound category strin
   # "category" is often several topics joined with ", ", e.g.
   # "Economy, Property, Subsistence" -- an exact match on "Property" misses
   # those, but contains("Property") should catch them.
-  exact <- dp_variables(category = "Property")
+  exact <- with_no_match_warning(dp_variables(category = "Property"))
   partial <- dp_variables(category = contains("Property"))
   expect_true(nrow(partial) > nrow(exact))
   expect_true(all(grepl("Property", partial$category)))

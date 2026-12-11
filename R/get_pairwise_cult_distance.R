@@ -141,7 +141,7 @@ get_pairwise_cult_distance <- function(soc_id, var_id = NULL, category = NULL,
     stop("`var_id` contains duplicate values.", call. = FALSE)
   }
 
-  soc <- dp_societies(soc_id = soc_id, type = NULL)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id, type = NULL))
   missing_soc <- setdiff(soc_id, soc$soc_id)
   if (length(missing_soc) > 0) {
     warning(
@@ -154,10 +154,10 @@ get_pairwise_cult_distance <- function(soc_id, var_id = NULL, category = NULL,
     stop("Fewer than two valid society IDs were found.", call. = FALSE)
   }
 
-  vars <- dp_variables(
+  vars <- .dp_quiet(dp_variables(
     var_id = var_id, category = category, type = type, search = search,
     dataset = dataset
-  )
+  ))
   if (!is.null(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {

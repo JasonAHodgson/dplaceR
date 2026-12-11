@@ -14,7 +14,7 @@ test_that("namespaced helpers from tidyselect (and dplyr) work too", {
 
 test_that("contains() is a literal match; matches() is the regex one", {
   # "^xd1$" as literal text appears in no xd_id; as a regex it is exactly xd1
-  expect_equal(nrow(dp_societies(xd_id = contains("^xd1$"))), 0)
+  expect_equal(nrow(with_no_match_warning(dp_societies(xd_id = contains("^xd1$")))), 0)
   expect_identical(dp_societies(xd_id = matches("^xd1$")), dp_societies(xd_id = "xd1"))
 })
 
@@ -49,8 +49,8 @@ test_that("a helper passed through a user's own wrapper function still works", {
 })
 
 test_that("a helper that matches nothing returns zero rows, not an error", {
-  expect_equal(nrow(dp_societies(region = contains("Atlantis"))), 0)
-  expect_equal(nrow(dp_variables(category = contains("Atlantis"))), 0)
+  expect_equal(nrow(with_no_match_warning(dp_societies(region = contains("Atlantis")))), 0)
+  expect_equal(nrow(with_no_match_warning(dp_variables(category = contains("Atlantis")))), 0)
 })
 
 test_that("plain character vectors, including variables, are still an exact match", {

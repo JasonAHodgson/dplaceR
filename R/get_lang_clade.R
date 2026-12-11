@@ -100,5 +100,5 @@ get_lang_clade <- function(seed, type = "society") {
     )
   }
 
-  dp_societies(glottocode = clade_glottocodes, type = type)
+  .dp_quiet(dp_societies(glottocode = clade_glottocodes, type = type))
 }

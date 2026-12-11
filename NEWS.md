@@ -527,3 +527,29 @@
     `NA`. (Eight more have a single coded state, and so a one-level
     factor: D-PLACE's codebook lists only the states it actually uses.)
   Categorical columns are unchanged (character).
+* Filters that match nothing now say so. Previously
+  `dp_societies(region = "Africa")` (there is no region called exactly
+  "Africa"), a misspelt language family, `dp_variables(type = "continuous")`
+  (the type is `"Continuous"`), or `dp_variable_data("EA999")` all returned
+  zero rows without comment. Now:
+  * A value that matches nothing in an exact-match filter raises a warning
+    naming the argument and value, with a suggestion where there is an
+    obvious one: the same text in a different letter case, the values that
+    contain it (with the `contains()` call that would match them), or a
+    near miss. With several values, only the unmatched ones are reported
+    and the rest still filter. Applies to every text filter of
+    `dp_societies()`, `get_society()`, `dp_variables()` and `dp_topics()`,
+    to `category` in the functions that pass it to `dp_variables()`, and to
+    unknown `var_id`/`soc_id` in `dp_values()` and `dp_variable_data()`.
+  * A selection helper that matches nothing warns likewise.
+  * An invalid `type` warns and lists the valid values.
+  * When each filter matches something but no row satisfies them all (or a
+    `name`/`search`/coordinate/year filter matches nothing), one warning
+    names the filters involved.
+  The result is still zero rows, not an error, and an empty result is
+  reported once, not once per cause. The warnings have class
+  `"dplaceR_no_match"`, so they can be silenced on their own where an empty
+  result is expected. Functions that already reported unknown IDs in their
+  own words (the distance, Fst, coverage and plotting functions) are
+  unchanged and do not repeat the warning. (`dataset` already raised an
+  error for an unknown name.)

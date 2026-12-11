@@ -19,6 +19,12 @@
 #'   returned exactly as D-PLACE recorded it. See [missing_data] for the
 #'   rule dplaceR follows throughout.
 #'
+#' @section Unknown IDs:
+#' A `var_id` or `soc_id` that isn't a known variable or society raises a
+#' warning (class `"dplaceR_no_match"`), as in [dp_variables()]. A known
+#' society that simply has no value for a known variable is not an error
+#' and returns no row, silently -- see [get_variable_coverage()].
+#'
 #' @return A tibble of values (see [dplace_values] for column definitions).
 #'   With `missing_as_na = TRUE`, `code_id` is `NA` both for continuous
 #'   variables (which have no codes) and for observations recorded with
@@ -37,6 +43,9 @@ dp_values <- function(var_id = NULL, soc_id = NULL, missing_as_na = TRUE) {
   .dp_check_missing_as_na(missing_as_na)
   var_id <- .gs_coerce_ids(var_id, "var_id", "var_id")
   soc_id <- .gs_coerce_ids(soc_id, "soc_id", "soc_id")
+
+  .dp_warn_unmatched(var_id, dplace_variables$var_id, "var_id", helpers = FALSE)
+  .dp_warn_unmatched(soc_id, dplace_societies$soc_id, "soc_id", helpers = FALSE)
 
   out <- dplace_values
 

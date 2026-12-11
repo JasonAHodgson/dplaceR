@@ -62,7 +62,7 @@ get_language_distance <- function(point, soc_id, cross_tree, multiplier = 2) {
   tip_index <- .lang_dist_build_tip_index()
   point_info <- .lang_dist_resolve_point(point, tip_index)
 
-  soc <- dp_societies(soc_id = soc_id, type = NULL)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id, type = NULL))
   missing_ids <- setdiff(soc_id, soc$soc_id)
   if (length(missing_ids) > 0) {
     warning(

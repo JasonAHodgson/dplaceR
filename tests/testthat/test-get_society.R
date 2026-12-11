@@ -20,7 +20,7 @@ test_that("exact-match filters work and combine with AND", {
   expect_true(all(out$region == "Southern Africa"))
   expect_true(all(out$glottocode == "juho1239"))
 
-  out <- get_society(region = "not-a-real-region")
+  out <- with_no_match_warning(get_society(region = "not-a-real-region"))
   expect_equal(nrow(out), 0)
 })
 
@@ -32,7 +32,7 @@ test_that("xd_id filters by cross-dataset ID (with contains() support)", {
   out2 <- get_society(xd_id = matches("^xd1$"))
   expect_setequal(out2$soc_id, c("B72", "Aa1", "SCCS2"))
 
-  expect_equal(nrow(get_society(xd_id = "not-a-real-xd-id")), 0)
+  expect_equal(nrow(with_no_match_warning(get_society(xd_id = "not-a-real-xd-id"))), 0)
 
   # combines with AND like the other exact-match filters
   out3 <- get_society(xd_id = "xd1", soc_id = "B72")
@@ -51,7 +51,7 @@ test_that("lang_family/lang_family_id filter by top-level language family (with 
   out3 <- get_society(lang_family = contains("Austro"))
   expect_setequal(out3$lang_family, c("Austroasiatic", "Austronesian"))
 
-  expect_equal(nrow(get_society(lang_family = "not-a-real-family")), 0)
+  expect_equal(nrow(with_no_match_warning(get_society(lang_family = "not-a-real-family"))), 0)
 
   # combines with AND like the other exact-match filters
   out4 <- get_society(lang_family = "Indo-European", soc_id = "B10")
@@ -113,7 +113,7 @@ test_that("country errors informatively without 'maps'", {
 test_that("contains() switches region/soc_id/etc. to a partial match", {
   # D-PLACE has no region literally called "Africa", only sub-regions --
   # an exact match finds nothing, contains() finds all of them at once.
-  expect_equal(nrow(get_society(region = "Africa")), 0)
+  expect_equal(nrow(with_no_match_warning(get_society(region = "Africa"))), 0)
   out <- get_society(region = contains("Africa"))
   expect_true(nrow(out) > 0)
   expect_true(all(grepl("Africa", out$region)))
@@ -145,7 +145,7 @@ test_that("matches() supports regex patterns, e.g. on soc_id", {
 test_that("contains() is case-insensitive by default, and can be made case-sensitive", {
   out_default <- get_society(region = contains("africa"))
   out_ci <- get_society(region = contains("africa", ignore.case = TRUE))
-  out_cs <- get_society(region = contains("africa", ignore.case = FALSE))
+  out_cs <- with_no_match_warning(get_society(region = contains("africa", ignore.case = FALSE)))
 
   expect_equal(nrow(out_default), nrow(out_ci))
   expect_true(nrow(out_ci) > 0)

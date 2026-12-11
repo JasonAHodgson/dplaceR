@@ -143,7 +143,7 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
     stop("`var_id` contains duplicate values.", call. = FALSE)
   }
 
-  soc <- dp_societies(soc_id = soc_id, type = NULL)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id, type = NULL))
   missing_soc <- setdiff(soc_id, soc$soc_id)
   if (length(missing_soc) > 0) {
     warning(
@@ -156,10 +156,10 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
     stop("None of the requested society IDs were found.", call. = FALSE)
   }
 
-  vars <- dp_variables(
+  vars <- .dp_quiet(dp_variables(
     var_id = var_id, category = category, type = type, search = search,
     dataset = dataset
-  )
+  ))
   if (!is.null(var_id)) {
     missing_var <- setdiff(var_id, vars$var_id)
     if (length(missing_var) > 0) {
@@ -315,7 +315,7 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
     if (is.null(mode_ref_soc_id)) {
       ref_soc_id <- soc_id
     } else {
-      ref <- dp_societies(soc_id = mode_ref_soc_id, type = NULL)
+      ref <- .dp_quiet(dp_societies(soc_id = mode_ref_soc_id, type = NULL))
       missing_ref <- setdiff(mode_ref_soc_id, ref$soc_id)
       if (length(missing_ref) > 0) {
         warning(
@@ -343,7 +343,7 @@ get_cult_distance <- function(culture = NULL, soc_id, var_id = NULL, category = 
   }
 
   if (is.character(culture) && length(culture) == 1 && is.null(names(culture))) {
-    cs <- dp_societies(soc_id = culture, type = NULL)
+    cs <- .dp_quiet(dp_societies(soc_id = culture, type = NULL))
     if (nrow(cs) == 0) {
       stop("`culture` society ID not found: ", culture, call. = FALSE)
     }

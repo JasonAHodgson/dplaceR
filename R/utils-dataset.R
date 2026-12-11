@@ -29,7 +29,8 @@
 # THE ARGUMENT (a selection helper forced outside it errors).
 .gs_resolve_dataset <- function(spec, arg_name = "dataset") {
   lookup <- .dp_dataset_lookup()
-  out <- .gs_resolve(spec, names(lookup), arg_name)
+  # plain values are validated (as an error) just below
+  out <- .gs_resolve(spec, names(lookup), arg_name, warn_values = FALSE)
   if (is.null(out)) {
     return(NULL)
   }

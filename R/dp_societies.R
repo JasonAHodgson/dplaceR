@@ -41,6 +41,17 @@
 #'   [`contains()`][partial_matching] (matched against the short names).
 #'   See [dp_datasets()] for the datasets available. An unrecognised name
 #'   is an error listing the valid ones.
+#' @section Filters that match nothing:
+#' A filter value that matches nothing is almost always a mistake, so it
+#' raises a warning saying which argument and value, with a suggestion
+#' where there is an obvious one (a different letter case, a partial match
+#' with [`contains()`][partial_matching], or a near miss) -- and the result
+#' has zero rows. The same happens when each filter matches something but no
+#' row satisfies them all. The warnings have class `"dplaceR_no_match"`, so
+#' where an empty result is expected they can be silenced on their own:
+#' `withCallingHandlers(..., dplaceR_no_match = function(w)
+#' invokeRestart("muffleWarning"))`, or with `suppressWarnings()`.
+#'
 #' @return A tibble of societies, one row per society (see
 #'   [dplace_societies] for column definitions).
 #'
@@ -58,6 +69,7 @@ dp_societies <- function(glottocode = NULL, region = NULL, soc_id = NULL,
                           xd_id = NULL, lang_family = NULL,
                           lang_family_id = NULL, type = "society",
                           dataset = NULL) {
+  n_no_match <- .dp_no_match_count()
   dataset <- .gs_resolve_dataset(dataset)
   .gs_reject_helper(type, "type", "it only accepts \"society\"/\"languoid\"")
   soc_id <- .gs_resolve_ids(soc_id, dplace_societies$soc_id, "soc_id", "soc_id")
@@ -66,6 +78,7 @@ dp_societies <- function(glottocode = NULL, region = NULL, soc_id = NULL,
   xd_id <- .gs_resolve(xd_id, dplace_societies$xd_id, "xd_id")
   lang_family <- .gs_resolve(lang_family, dplace_societies$lang_family, "lang_family")
   lang_family_id <- .gs_resolve(lang_family_id, dplace_societies$lang_family_id, "lang_family_id")
+  .dp_warn_vocab(type, c("society", "languoid"), "type")
 
   out <- dplace_societies
 
@@ -94,5 +107,11 @@ dp_societies <- function(glottocode = NULL, region = NULL, soc_id = NULL,
     out <- out[!is.na(out$contribution_id) & out$contribution_id %in% dataset, , drop = FALSE]
   }
 
+  .dp_warn_if_empty(out, n_no_match, "societies", c(
+    glottocode = !is.null(glottocode), region = !is.null(region),
+    soc_id = !is.null(soc_id), xd_id = !is.null(xd_id),
+    lang_family = !is.null(lang_family), lang_family_id = !is.null(lang_family_id),
+    type = !is.null(type) && !identical(type, "society"), dataset = !is.null(dataset)
+  ))
   tibble::as_tibble(out)
 }

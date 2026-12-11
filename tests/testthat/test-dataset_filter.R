@@ -29,11 +29,13 @@ test_that("dp_societies and get_society filter by dataset", {
   expect_identical(get_society(contribution_id = "dplace-dataset-sccs"), out)
 
   # an environmental dataset is valid, but has no societies of its own
-  expect_equal(nrow(dp_societies(dataset = "ecoclimate")), 0)
+  expect_equal(nrow(with_no_match_warning(dp_societies(dataset = "ecoclimate"))), 0)
 
   # dataset and contribution_id combine with AND
   expect_equal(
-    nrow(get_society(dataset = "ea", contribution_id = "dplace-dataset-sccs")), 0
+    nrow(with_no_match_warning(
+      get_society(dataset = "ea", contribution_id = "dplace-dataset-sccs")
+    )), 0
   )
 })
 

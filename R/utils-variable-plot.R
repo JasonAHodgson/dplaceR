@@ -13,7 +13,7 @@
   }
   soc_id <- unique(soc_id)
 
-  soc <- dp_societies(soc_id = soc_id)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id))
   missing_soc <- setdiff(soc_id, soc$soc_id)
   if (length(missing_soc) > 0) {
     warning(
@@ -36,7 +36,7 @@
       call. = FALSE
     )
   }
-  var_meta <- dp_variables(var_id = var_id)
+  var_meta <- .dp_quiet(dp_variables(var_id = var_id))
   if (nrow(var_meta) < 1) {
     stop(
       "Variable '", var_id, "' not found; see dp_variables() to browse what's available.",

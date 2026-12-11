@@ -264,7 +264,7 @@ plot_distance_tree <- function(pairwise, distance_col = NULL, id_cols = NULL,
   # --- tip labels -------------------------------------------------------------
   if (tip_label == "name") {
     if (id_type == "soc_id") {
-      meta <- dp_societies(soc_id = tree$tip.label, type = NULL)
+      meta <- .dp_quiet(dp_societies(soc_id = tree$tip.label, type = NULL))
       name_lookup <- stats::setNames(meta$name, meta$soc_id)
       new_labels <- unname(name_lookup[tree$tip.label])
       unmatched <- is.na(new_labels)

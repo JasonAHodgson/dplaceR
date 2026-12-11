@@ -25,9 +25,13 @@
 #'     uses the 'maps' package's own country names, e.g. `"UK"` and `"USA"`
 #'     rather than the full official names, and can return `NA` for a
 #'     society whose coordinates don't resolve to any mapped country --
-#'     see that function's documentation). Applied last, and only to
-#'     societies that already matched every other criterion, since it's
-#'     the most expensive filter.}
+#'     see that function's documentation). Applied last, to the societies
+#'     that already matched every other criterion. A society with no
+#'     resolvable country can never match; if any such society lies within
+#'     200 km of the matched ones, a warning names it, so you can check
+#'     whether it belongs and add it with `soc_id`. (Societies elsewhere
+#'     in the world that don't resolve are not mentioned.) A name that
+#'     isn't a country in the map database at all raises a warning too.}
 #' }
 #'
 #' # Partial matching (`contains()` and the other selection helpers)
@@ -209,13 +213,35 @@ get_society <- function(soc_id = NULL, name = NULL, glottocode = NULL,
     if (nrow(out) == 0) {
       out$country <- character(0)
     } else {
-      resolved <- get_society_country(out$soc_id)
-      out$country <- resolved$country[match(out$soc_id, resolved$soc_id)]
+      out$country <- .gsc_country(out$longitude, out$latitude)
       keep <- !is.na(out$country) & tolower(out$country) %in% tolower(country)
-      if (!any(keep)) {
-        .dp_warn_unmatched(
-          tolower(country), unique(tolower(resolved$country[!is.na(resolved$country)])),
-          "country", helpers = FALSE
+      # A name that isn't a country in the map database at all is a
+      # mistake whatever else matched; a real country with no societies is
+      # left to the "no societies match" warning at the end.
+      world <- .gsc_world_countries()
+      .dp_warn_unmatched(
+        country[!tolower(country) %in% tolower(world)], world, "country",
+        helpers = FALSE
+      )
+      # Some societies' coordinates fall in no country polygon (at sea, or
+      # too close to a coastline for the map's resolution), so can never
+      # match. Rather than list every such society in the database, as
+      # get_society_country() would, report only those close enough to the
+      # matched ones that they might belong to the country asked for.
+      unresolved <- is.na(out$country) & !is.na(out$latitude) & !is.na(out$longitude)
+      nearby <- rep(FALSE, nrow(out))
+      nearby[unresolved] <- .gsc_near_any(
+        out$longitude[unresolved], out$latitude[unresolved],
+        out$longitude[keep], out$latitude[keep], max_km = 200
+      )
+      if (any(nearby)) {
+        warning(
+          "`country`: ", sum(nearby), " society(ies) within 200 km of the matched ",
+          "ones could not be assigned to any country (coordinates at sea, or too ",
+          "close to a coastline for the map's resolution) and are not included: ",
+          paste(out$soc_id[nearby], collapse = ", "),
+          ". Add any that belong with `soc_id`.",
+          call. = FALSE
         )
       }
       out <- out[keep, , drop = FALSE]

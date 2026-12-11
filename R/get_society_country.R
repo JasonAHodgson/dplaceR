@@ -64,10 +64,9 @@ get_society_country <- function(soc_id) {
     stop("No societies with valid coordinates were found.", call. = FALSE)
   }
 
-  raw <- maps::map.where(database = "world", x = soc$longitude, y = soc$latitude)
-  country <- sub(":.*$", "", raw)
+  country <- .gsc_country(soc$longitude, soc$latitude)
 
-  unresolved <- is.na(raw)
+  unresolved <- is.na(country)
   if (any(unresolved)) {
     warning(
       sum(unresolved), " society(ies) did not resolve to a country (may be ",
@@ -77,4 +76,35 @@ get_society_country <- function(soc_id) {
   }
 
   tibble::tibble(soc_id = soc$soc_id, country = country)
+}
+
+# --- internal helpers (not exported) -----------------------------------------
+
+# Country containing each point, or NA where the point falls in no country
+# polygon of the 'maps' world database (at sea, or too close to a coastline
+# for the map's resolution). Silent; assumes 'maps' is installed.
+.gsc_country <- function(longitude, latitude) {
+  raw <- maps::map.where(database = "world", x = longitude, y = latitude)
+  sub(":.*$", "", raw)
+}
+
+# Every country name in the 'maps' world database (the vocabulary
+# .gsc_country() can return). Assumes 'maps' is installed.
+.gsc_world_countries <- function() {
+  sort(unique(sub(":.*$", "", maps::map("world", plot = FALSE, namesonly = TRUE))))
+}
+
+# For each point 1, is it within `max_km` (great-circle) of ANY point 2?
+.gsc_near_any <- function(lon1, lat1, lon2, lat2, max_km) {
+  if (length(lon1) == 0 || length(lon2) == 0) {
+    return(rep(FALSE, length(lon1)))
+  }
+  rad <- pi / 180
+  vapply(seq_along(lon1), function(i) {
+    dlat <- (lat2 - lat1[i]) * rad
+    dlon <- (lon2 - lon1[i]) * rad
+    a <- sin(dlat / 2)^2 + cos(lat1[i] * rad) * cos(lat2 * rad) * sin(dlon / 2)^2
+    a <- pmin(pmax(a, 0), 1)
+    any(6371 * 2 * atan2(sqrt(a), sqrt(1 - a)) <= max_km)
+  }, logical(1))
 }

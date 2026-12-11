@@ -103,9 +103,13 @@ combine with AND); omit (leave `NULL`) any you don't want to filter on.
     uses the 'maps' package's own country names, e.g. `"UK"` and `"USA"`
     rather than the full official names, and can return `NA` for a
     society whose coordinates don't resolve to any mapped country --
-    see that function's documentation). Applied last, and only to
-    societies that already matched every other criterion, since it's
-    the most expensive filter.}
+    see that function's documentation). Applied last, to the societies
+    that already matched every other criterion. A society with no
+    resolvable country can never match; if any such society lies within
+    200 km of the matched ones, a warning names it, so you can check
+    whether it belongs and add it with `soc_id`. (Societies elsewhere
+    in the world that don't resolve are not mentioned.) A name that
+    isn't a country in the map database at all raises a warning too.}
 }
 
 # Partial matching (`contains()` and the other selection helpers)

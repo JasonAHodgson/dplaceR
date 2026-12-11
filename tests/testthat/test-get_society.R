@@ -76,31 +76,83 @@ test_that("numeric args accept a single exact value or a c(min, max) range", {
   expect_error(get_society(latitude = c(1, 2, 3)), "single numeric value or")
 })
 
-test_that("country filters via get_society_country(), applied after other filters", {
+test_that("country filters by reverse-geocoded country, applied after other filters", {
   skip_if_not_installed("maps")
-  # Run on the whole default (type = "society") set of 2599 societies, so
-  # get_society_country() is expected to warn about the ~89 that don't
-  # resolve to any mapped country (Arctic/remote coordinates etc.) --
-  # that's the documented, expected behaviour of the underlying helper,
-  # not something this test is checking.
-  out <- suppressWarnings(get_society(country = "Ethiopia"))
+  # no society near Ethiopia's fails to resolve, so this is silent -- it
+  # used to warn about ~89 unresolvable societies all over the world
+  expect_silent(out <- get_society(country = "Ethiopia"))
   expect_true(nrow(out) > 0)
   expect_true(all(out$country == "Ethiopia"))
   expect_true("CCMCamha1245" %in% out$soc_id)
+  # agrees with get_society_country()
+  ref <- suppressWarnings(get_society_country(dp_societies()))
+  expect_setequal(out$soc_id, ref$soc_id[!is.na(ref$country) & ref$country == "Ethiopia"])
 
   # combined with another filter -- narrows further, still AND semantics.
-  # glottocode "amha1245" (Amharic) matches 3 society records, and they're
-  # all in Ethiopia, so soc_id narrows to a single one instead.
-  out2 <- suppressWarnings(get_society(country = "Ethiopia", soc_id = "CCMCamha1245"))
+  out2 <- get_society(country = "Ethiopia", soc_id = "CCMCamha1245")
   expect_equal(out2$soc_id, "CCMCamha1245")
+})
 
-  out3 <- suppressWarnings(get_society(country = "not-a-real-country"))
-  expect_equal(nrow(out3), 0)
+test_that("country warns only about unresolvable societies near the matched ones", {
+  skip_if_not_installed("maps")
+  msgs <- character()
+  out <- withCallingHandlers(
+    get_society(country = "Japan"),
+    warning = function(w) {
+      msgs <<- c(msgs, conditionMessage(w))
+      invokeRestart("muffleWarning")
+    }
+  )
+  expect_gt(nrow(out), 0)
+  expect_length(msgs, 1)
+  expect_match(msgs, "within 200 km of the matched ones could not be assigned to any country")
+  # the Okinawan record sits just off the coast and is the one named ...
+  expect_match(msgs, "CCMCokin1245")
+  expect_false("CCMCokin1245" %in% out$soc_id)
+  # ... and unresolvable societies on the other side of the world are not
+  unresolved <- suppressWarnings(get_society_country(dp_societies()))
+  unresolved <- unresolved$soc_id[is.na(unresolved$country)]
+  expect_gt(length(unresolved), 50)
+  named <- unresolved[vapply(unresolved, function(id) grepl(id, msgs, fixed = TRUE), logical(1))]
+  expect_lt(length(named), 5)
+
+  # it can then be added back explicitly
+  both <- suppressWarnings(get_society(soc_id = c(out$soc_id, "CCMCokin1245")))
+  expect_true("CCMCokin1245" %in% both$soc_id)
+})
+
+test_that("an unknown country name warns, in the user's own spelling", {
+  skip_if_not_installed("maps")
+  expect_warning(
+    out <- get_society(country = "Atlantis"),
+    "`country`: nothing matches \"Atlantis\"", class = "dplaceR_no_match"
+  )
+  expect_equal(nrow(out), 0)
+  # also when another name in the same call does match
+  expect_warning(
+    out <- get_society(country = c("Ethiopia", "Atlantis")),
+    "`country`: nothing matches \"Atlantis\"", class = "dplaceR_no_match"
+  )
+  expect_gt(nrow(out), 0)
+})
+
+test_that("a real country with no societies gives the generic empty-result warning", {
+  skip_if_not_installed("maps")
+  expect_warning(
+    out <- get_society(country = "Ethiopia", region = "Australia"),
+    "No societies match all of the filters given", class = "dplaceR_no_match"
+  )
+  expect_equal(nrow(out), 0)
+})
+
+test_that("get_society_country() itself still reports every unresolved society", {
+  skip_if_not_installed("maps")
+  expect_warning(get_society_country(dp_societies()), "did not resolve to a country")
 })
 
 test_that("country matching is case-insensitive", {
   skip_if_not_installed("maps")
-  out <- suppressWarnings(get_society(country = "ethiopia", soc_id = "CCMCamha1245"))
+  out <- get_society(country = "ethiopia", soc_id = "CCMCamha1245")
   expect_equal(out$soc_id, "CCMCamha1245")
 })
 

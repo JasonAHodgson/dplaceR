@@ -38,7 +38,7 @@
         call. = FALSE
       )
     }
-    soc <- dp_societies(soc_id = soc_id, type = NULL)
+    soc <- .dp_quiet(dp_societies(soc_id = soc_id, type = NULL))
     resolved <- stats::setNames(rep(NA_character_, length(soc_id)), soc_id)
     resolved[soc$soc_id] <- soc[[group]]
     return(resolved)

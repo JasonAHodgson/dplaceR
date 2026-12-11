@@ -101,7 +101,7 @@ get_geo_distance <- function(point, soc_id, method, graph = "worldgraph.10k") {
   # first and only require the package once we actually need to route paths.
   point_coord <- .geo_dist_resolve_point(point)
 
-  soc <- dp_societies(soc_id = soc_id, type = NULL)
+  soc <- .dp_quiet(dp_societies(soc_id = soc_id, type = NULL))
   missing_ids <- setdiff(soc_id, soc$soc_id)
   if (length(missing_ids) > 0) {
     warning(
@@ -311,7 +311,7 @@ get_geo_distance <- function(point, soc_id, method, graph = "worldgraph.10k") {
 # 1-row matrix with columns "longitude", "latitude".
 .geo_dist_resolve_point <- function(point) {
   if (is.character(point) && length(point) == 1) {
-    soc <- dp_societies(soc_id = point, type = NULL)
+    soc <- .dp_quiet(dp_societies(soc_id = point, type = NULL))
     if (nrow(soc) == 0) {
       stop("`point` society ID not found: ", point, call. = FALSE)
     }

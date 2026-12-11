@@ -51,7 +51,7 @@ test_that("dp_topics combines var_id and topic with AND", {
 })
 
 test_that("dp_topics returns zero rows for an unmatched topic", {
-  expect_equal(nrow(dp_topics(topic = "not-a-real-topic")), 0)
+  expect_equal(nrow(with_no_match_warning(dp_topics(topic = "not-a-real-topic"))), 0)
 })
 
 test_that("dp_topics(type=) restricts to variables of that type", {

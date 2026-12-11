@@ -63,7 +63,7 @@ test_that("dp_datasets filters by dataset, in any accepted form", {
   expect_equal(dp_datasets("dplace-dataset-ea")$dataset, "ea")
   expect_setequal(dp_datasets(c("ea", "sccs"))$dataset, c("ea", "sccs"))
   expect_setequal(dp_datasets(starts_with("carneiro"))$dataset, c("carneiro4", "carneiro6"))
-  expect_equal(nrow(dp_datasets(contains("no-such-thing"))), 0)
+  expect_equal(nrow(with_no_match_warning(dp_datasets(contains("no-such-thing")))), 0)
 })
 
 test_that("an unknown dataset is an error naming the valid ones", {

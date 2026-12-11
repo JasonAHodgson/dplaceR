@@ -79,7 +79,9 @@ test_that("get_variable_coverage drops unknown variable IDs with a warning", {
 
 test_that("get_variable_coverage errors when no variables match the given filters", {
   expect_error(
-    get_variable_coverage(fixture_soc, category = "not-a-real-category"),
+    with_no_match_warning(
+      get_variable_coverage(fixture_soc, category = "not-a-real-category")
+    ),
     "No variables matched"
   )
 })

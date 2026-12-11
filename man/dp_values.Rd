@@ -34,6 +34,14 @@ and/or society. For an analysis-ready table that also joins in society
 information and (for categorical/ordinal variables) code labels, use
 [dp_variable_data()] instead.
 }
+\section{Unknown IDs}{
+
+A `var_id` or `soc_id` that isn't a known variable or society raises a
+warning (class `"dplaceR_no_match"`), as in [dp_variables()]. A known
+society that simply has no value for a known variable is not an error
+and returns no row, silently -- see [get_variable_coverage()].
+}
+
 \examples{
 dp_values(var_id = "EA202", soc_id = "Sa1")
 

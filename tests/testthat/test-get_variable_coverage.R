@@ -97,3 +97,34 @@ test_that("get_variable_coverage deduplicates soc_id", {
   cov <- get_variable_coverage(c(fixture_soc, fixture_soc), var_id = "B004")
   expect_equal(cov$n_total, 5)
 })
+
+test_that("var_id accepts a data frame/tibble with a var_id column", {
+  vars <- dp_variables(dataset = "binford", category = contains("Subsistence"))
+  expect_gt(nrow(vars), 1)
+
+  # no warning at all -- previously a long, misleading "Variable ID(s) not
+  # found" warning that dumped every column of the tibble
+  expect_silent(from_tibble <- get_variable_coverage(fixture_soc, var_id = vars))
+  expect_identical(from_tibble, get_variable_coverage(fixture_soc, var_id = vars$var_id))
+  expect_setequal(from_tibble$var_id, vars$var_id)
+
+  # a plain data frame works too
+  expect_identical(get_variable_coverage(fixture_soc, var_id = as.data.frame(vars)), from_tibble)
+})
+
+test_that("a data frame without a var_id column is a clear error", {
+  expect_error(
+    get_variable_coverage(fixture_soc, var_id = data.frame(variable = "B004")),
+    "`var_id` is a data frame/tibble with no `var_id` column"
+  )
+})
+
+test_that("genuinely unknown IDs in a var_id tibble are still reported", {
+  expect_warning(
+    cov <- get_variable_coverage(
+      fixture_soc, var_id = tibble::tibble(var_id = c("B004", "not-a-real-var"))
+    ),
+    "Variable ID\\(s\\) not found, dropped: not-a-real-var$"
+  )
+  expect_equal(cov$var_id, "B004")
+})

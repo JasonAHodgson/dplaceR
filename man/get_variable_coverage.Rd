@@ -21,7 +21,9 @@ which the column is used automatically.}
 
 \item{var_id, category, type, search, dataset}{Optional filters narrowing which
 variables to report on, passed straight to [dp_variables()] (see its
-documentation) and combined with AND. Unlike
+documentation) and combined with AND. `var_id` also accepts a data
+frame/tibble with a `var_id` column (e.g. a [dp_variables()] result),
+from which the column is used automatically. Unlike
 [get_cult_distance()]/[get_pairwise_cult_distance()]/
 [get_cultural_FST()], none is required here -- with all five left
 `NULL` (the default), every variable in the catalogue is reported on,

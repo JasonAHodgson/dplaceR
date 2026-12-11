@@ -83,6 +83,15 @@ rule dplaceR follows throughout.</p></dd>
   variables (which have no codes) and for observations recorded with
   the missing-data code.</p>
     </div>
+    <div class="section level2">
+    <h2 id="unknown-ids">Unknown IDs<a class="anchor" aria-label="anchor" href="#unknown-ids"></a></h2>
+
+
+<p>A `var_id` or `soc_id` that isn't a known variable or society raises a
+warning (class `"dplaceR_no_match"`), as in [dp_variables()]. A known
+society that simply has no value for a known variable is not an error
+and returns no row, silently – see [get_variable_coverage()].</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

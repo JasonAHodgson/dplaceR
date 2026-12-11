@@ -41,6 +41,13 @@ A tibble of values (see \[dplace_values\] for column definitions). With
 variables (which have no codes) and for observations recorded with the
 missing-data code.
 
+## Unknown IDs
+
+A \`var_id\` or \`soc_id\` that isn't a known variable or society raises
+a warning (class \`"dplaceR_no_match"\`), as in \[dp_variables()\]. A
+known society that simply has no value for a known variable is not an
+error and returns no row, silently – see \[get_variable_coverage()\].
+
 ## Examples
 
 ``` r

@@ -113,6 +113,13 @@ the easiest way to combine near-duplicates yourself, since it's
 case-insensitive by default – `topic = contains("Wealth")` matches both
 `"Wealth Transactions"` and `"Wealth transactions"` in one call.</p>
     </div>
+    <div class="section level2">
+    <h2 id="filters-that-match-nothing">Filters that match nothing<a class="anchor" aria-label="anchor" href="#filters-that-match-nothing"></a></h2>
+
+
+<p>As in [dp_variables()], a filter value that matches nothing raises a
+warning (class `"dplaceR_no_match"`) and the result has zero rows.</p>
+    </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>

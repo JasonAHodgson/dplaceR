@@ -69,6 +69,11 @@ combine near-duplicates yourself, since it's case-insensitive by default
 – \`topic = contains("Wealth")\` matches both \`"Wealth Transactions"\`
 and \`"Wealth transactions"\` in one call.
 
+## Filters that match nothing
+
+As in \[dp_variables()\], a filter value that matches nothing raises a
+warning (class \`"dplaceR_no_match"\`) and the result has zero rows.
+
 ## Examples
 
 ``` r

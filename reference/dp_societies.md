@@ -90,6 +90,19 @@ dp_societies(
 A tibble of societies, one row per society (see \[dplace_societies\] for
 column definitions).
 
+## Filters that match nothing
+
+A filter value that matches nothing is almost always a mistake, so it
+raises a warning saying which argument and value, with a suggestion
+where there is an obvious one (a different letter case, a partial match
+with \[\`contains()\`\]\[partial_matching\], or a near miss) – and the
+result has zero rows. The same happens when each filter matches
+something but no row satisfies them all. The warnings have class
+\`"dplaceR_no_match"\`, so where an empty result is expected they can be
+silenced on their own: \`withCallingHandlers(..., dplaceR_no_match =
+function(w) invokeRestart("muffleWarning"))\`, or with
+\`suppressWarnings()\`.
+
 ## Examples
 
 ``` r

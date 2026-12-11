@@ -31,9 +31,13 @@
 #' @param id_cols Optional character vector naming the society ID column(s)
 #'   in `data` to look up. If omitted, any of `soc_id`, `soc_id_1`, and
 #'   `soc_id_2` present in `data` are used automatically.
-#' @param name,latitude,longitude,glottocode,iso_code,region,type,main_focal_year,language_level_glottocodes,contribution_id
+#' @param name,latitude,longitude,glottocode,iso_code,region,type,main_focal_year,language_level_glottocodes,contribution_id,xd_id,lang_family,lang_family_id
 #'   Logical; append this column of [dplace_societies]? Default `FALSE` for
-#'   all.
+#'   all. `lang_family` is the name of the society's top-level Glottolog
+#'   language family and `lang_family_id` its Glottocode (see
+#'   [dp_lang_family_table()]); `xd_id` is the cross-dataset ID shared by
+#'   records of the same real-world group in different datasets (see
+#'   [get_related_societies()]), `NA` for a society with none.
 #'
 #' @return `data` as a tibble, with the requested metadata column(s)
 #'   appended (one set per matched ID column, suffixed as described in
@@ -47,6 +51,10 @@
 #'
 #' pw <- get_pairwise_geo_distance(c("B72", "B73", "B79"), method = "great_circle")
 #' get_society_meta(pw, name = TRUE)
+#'
+#' # is each pair of societies in the same language family?
+#' pw <- get_society_meta(pw, lang_family = TRUE)
+#' pw$same_family <- pw$lang_family_1 == pw$lang_family_2
 #' }
 #'
 #' @export
@@ -55,19 +63,29 @@ get_society_meta <- function(data, id_cols = NULL,
                               glottocode = FALSE, iso_code = FALSE, region = FALSE,
                               type = FALSE, main_focal_year = FALSE,
                               language_level_glottocodes = FALSE,
-                              contribution_id = FALSE) {
+                              contribution_id = FALSE, xd_id = FALSE,
+                              lang_family = FALSE, lang_family_id = FALSE) {
   if (!is.data.frame(data)) {
     stop("`data` must be a data frame or tibble.", call. = FALSE)
   }
 
-  requested_flags <- c(
+  requested_flags <- list(
     name = name, latitude = latitude, longitude = longitude,
     glottocode = glottocode, iso_code = iso_code, region = region,
     type = type, main_focal_year = main_focal_year,
     language_level_glottocodes = language_level_glottocodes,
-    contribution_id = contribution_id
+    contribution_id = contribution_id, xd_id = xd_id,
+    lang_family = lang_family, lang_family_id = lang_family_id
   )
-  requested <- names(requested_flags)[requested_flags]
+  bad_flag <- !vapply(requested_flags, function(x) isTRUE(x) || isFALSE(x), logical(1))
+  if (any(bad_flag)) {
+    stop(
+      "Metadata arguments must each be TRUE or FALSE; not so for: ",
+      paste0("`", names(requested_flags)[bad_flag], "`", collapse = ", "), ".",
+      call. = FALSE
+    )
+  }
+  requested <- names(requested_flags)[unlist(requested_flags)]
 
   out <- tibble::as_tibble(data)
 

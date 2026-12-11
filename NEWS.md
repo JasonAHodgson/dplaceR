@@ -568,3 +568,15 @@
   found, dropped" warning listing the entire contents of the tibble. It now
   uses the column automatically, like `soc_id` and like every other
   function with a `var_id` argument.
+* `get_society(country = ...)` no longer warns about unrelated societies.
+  It used to pass on `get_society_country()`'s warning listing every
+  candidate society whose coordinates resolve to no country -- about 89 of
+  them, all over the world, for a search on one country. Now it warns only
+  when such a society lies within 200 km of the matched ones, and so might
+  belong to the country asked for (e.g. `country = "Japan"` names the
+  Okinawan record, which sits just off the coast and is not matched), so
+  that it can be checked and added with `soc_id`. Most searches are now
+  silent. In addition, a name that is not a country in the 'maps' database
+  at all now raises a no-match warning in its original spelling, even when
+  another name in the same call matches. `get_society_country()` itself is
+  unchanged and still reports every unresolved society it is asked about.

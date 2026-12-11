@@ -561,3 +561,10 @@
   family: `lang_family_1 == lang_family_2`), and previously had to be
   joined by hand. A metadata argument that is not `TRUE` or `FALSE` is now
   a clear error naming the argument.
+* Fixed `get_variable_coverage()` mishandling a data frame/tibble passed as
+  `var_id` (e.g. a `dp_variables()` result). Unlike the other functions it
+  never extracted the `var_id` column, so although the right rows came
+  back, they were preceded by a very long, misleading "Variable ID(s) not
+  found, dropped" warning listing the entire contents of the tibble. It now
+  uses the column automatically, like `soc_id` and like every other
+  function with a `var_id` argument.

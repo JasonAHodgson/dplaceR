@@ -114,8 +114,8 @@ get_pairwise_cultural_FST <- function(soc_id, group, var_id = NULL, category = N
   }
   var_type <- stats::setNames(vars$type, vars$var_id)
 
-  vals <- dp_values(var_id = var_id, soc_id = soc_id)
-  vals <- .cult_dist_drop_missing_sentinel(vals)
+  vals <- dp_values(var_id = var_id, soc_id = soc_id, missing_as_na = FALSE)
+  vals <- .dp_drop_missing(vals)
   vals <- .cult_dist_collapse_duplicates(vals)
 
   state_chr <- matrix(

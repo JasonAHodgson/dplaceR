@@ -5,7 +5,12 @@
 #'   column is used automatically.
 #'
 #' @return A tibble of codes, ordered by `ord` within each variable (see
-#'   [dplace_codes] for column definitions). Returns zero rows (with a
+#'   [dplace_codes] for column definitions), plus a logical `is_missing`
+#'   column flagging the variable's dedicated missing-data code -- which
+#'   every other function treats as missing, not as a state (see
+#'   [missing_data]). For an ordinal variable, the rows with `is_missing ==
+#'   FALSE`, in the order returned, are the levels of the scale from lowest
+#'   to highest. Returns zero rows (with a
 #'   warning) for variables that have no codes, e.g. continuous variables.
 #'
 #' @examples
@@ -26,5 +31,6 @@ dp_codes <- function(var_id) {
   }
 
   out <- out[order(out$var_id, out$ord), , drop = FALSE]
+  out$is_missing <- .dp_is_missing_code(out$code_id)
   tibble::as_tibble(out)
 }

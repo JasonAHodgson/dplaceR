@@ -105,7 +105,7 @@ dp_datasets <- function(dataset = NULL) {
 
   # Which societies have a genuine (non-sentinel) value for each dataset's
   # variables: one row per distinct society/variable-dataset combination.
-  vals <- .cult_dist_drop_missing_sentinel(dplace_values[, c("soc_id", "var_id", "code_id")])
+  vals <- .dp_drop_missing(dplace_values[, c("soc_id", "var_id", "code_id")])
   coded <- unique(data.frame(
     soc_id = vals$soc_id,
     var_dataset = vars$contribution_id[match(vals$var_id, vars$var_id)],

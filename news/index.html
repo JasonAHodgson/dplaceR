@@ -149,6 +149,7 @@
 </ul></li>
 <li>
 <code><a href="../reference/get_society_meta.html">get_society_meta()</a></code> can now append <code>lang_family</code>, <code>lang_family_id</code> and <code>xd_id</code>, the three columns of <code>dplace_societies</code> it could not previously add – so it now covers every society column. Language family is the one most often wanted alongside a distance or data table (e.g. to flag whether each pair of societies in a pairwise table belongs to the same family: <code>lang_family_1 == lang_family_2</code>), and previously had to be joined by hand. A metadata argument that is not <code>TRUE</code> or <code>FALSE</code> is now a clear error naming the argument.</li>
+<li>Fixed <code><a href="../reference/get_variable_coverage.html">get_variable_coverage()</a></code> mishandling a data frame/tibble passed as <code>var_id</code> (e.g. a <code><a href="../reference/dp_variables.html">dp_variables()</a></code> result). Unlike the other functions it never extracted the <code>var_id</code> column, so although the right rows came back, they were preceded by a very long, misleading “Variable ID(s) not found, dropped” warning listing the entire contents of the tibble. It now uses the column automatically, like <code>soc_id</code> and like every other function with a <code>var_id</code> argument.</li>
 </ul></div>
   </main></div>
 

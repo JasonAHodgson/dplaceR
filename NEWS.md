@@ -553,3 +553,11 @@
   own words (the distance, Fst, coverage and plotting functions) are
   unchanged and do not repeat the warning. (`dataset` already raised an
   error for an unknown name.)
+* `get_society_meta()` can now append `lang_family`, `lang_family_id` and
+  `xd_id`, the three columns of `dplace_societies` it could not previously
+  add -- so it now covers every society column. Language family is the one
+  most often wanted alongside a distance or data table (e.g. to flag
+  whether each pair of societies in a pairwise table belongs to the same
+  family: `lang_family_1 == lang_family_2`), and previously had to be
+  joined by hand. A metadata argument that is not `TRUE` or `FALSE` is now
+  a clear error naming the argument.

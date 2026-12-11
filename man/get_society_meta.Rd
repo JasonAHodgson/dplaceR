@@ -16,7 +16,10 @@ get_society_meta(
   type = FALSE,
   main_focal_year = FALSE,
   language_level_glottocodes = FALSE,
-  contribution_id = FALSE
+  contribution_id = FALSE,
+  xd_id = FALSE,
+  lang_family = FALSE,
+  lang_family_id = FALSE
 )
 }
 \arguments{
@@ -27,8 +30,12 @@ column(s).}
 in `data` to look up. If omitted, any of `soc_id`, `soc_id_1`, and
 `soc_id_2` present in `data` are used automatically.}
 
-\item{name, latitude, longitude, glottocode, iso_code, region, type, main_focal_year, language_level_glottocodes, contribution_id}{Logical; append this column of [dplace_societies]? Default `FALSE` for
-all.}
+\item{name, latitude, longitude, glottocode, iso_code, region, type, main_focal_year, language_level_glottocodes, contribution_id, xd_id, lang_family, lang_family_id}{Logical; append this column of [dplace_societies]? Default `FALSE` for
+all. `lang_family` is the name of the society's top-level Glottolog
+language family and `lang_family_id` its Glottocode (see
+[dp_lang_family_table()]); `xd_id` is the cross-dataset ID shared by
+records of the same real-world group in different datasets (see
+[get_related_societies()]), `NA` for a society with none.}
 }
 \value{
 `data` as a tibble, with the requested metadata column(s)
@@ -70,6 +77,10 @@ get_society_meta(geo, name = TRUE, region = TRUE)
 
 pw <- get_pairwise_geo_distance(c("B72", "B73", "B79"), method = "great_circle")
 get_society_meta(pw, name = TRUE)
+
+# is each pair of societies in the same language family?
+pw <- get_society_meta(pw, lang_family = TRUE)
+pw$same_family <- pw$lang_family_1 == pw$lang_family_2
 }
 
 }
